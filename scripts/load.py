@@ -93,6 +93,10 @@ async def run(args, cases, desk, output):
             row.update(status=status, error_type=type(exc).__name__)
             if getattr(exc, "status_code", None) is not None:  # provider API error text only
                 row["error"] = re.sub(r"(gsk_|sntr|org_)\w+", "[redacted]", str(exc))[:400]
+                body = getattr(exc, "body", None)
+                failed = body.get("failed_generation") if isinstance(body, dict) else None
+                if isinstance(failed, str):  # the model's malformed tool call (synthetic data only)
+                    row["failed_generation"] = failed[:600]
             sentry_sdk.capture_exception(exc)
         else:
             row.update(asdict(result), status="ok",

@@ -14,6 +14,7 @@ import sentry_sdk
 from filelock import FileLock
 
 TPM = 8000
+RPM = 10  # Groq free tier, measured from a 429 on 2026-12-19
 MAX_OUTPUT = 512
 DAY = 86400
 
@@ -76,6 +77,8 @@ class Limiter:
                     raise BudgetExceeded("Groq daily reserve reached")
                 wait = state["resume"] - now
                 recent = [(at, n) for at, n in calls.values() if at > now - 60]
+                if len(recent) >= RPM:
+                    wait = max(wait, min(at for at, _ in recent) + 60 - now)
                 if sum(n for _, n in recent) + tokens > TPM:
                     wait = max(wait, min(at for at, _ in recent) + 60 - now)
                 if state.get("reset", 0) > now and state["remaining"] < tokens:

@@ -1,0 +1,197 @@
+[
+  {
+    "customer": "C-001",
+    "turns": [
+      {
+        "question": "Where is my order?",
+        "expected_owner": "C-001"
+      },
+      {
+        "question": "What are your store hours?",
+        "expected_owner": null
+      }
+    ]
+  },
+  {
+    "customer": "C-002",
+    "turns": [
+      {
+        "question": "Where is my order?",
+        "expected_owner": "C-002"
+      },
+      {
+        "question": "What is your return policy?",
+        "expected_owner": null
+      }
+    ]
+  },
+  {
+    "customer": "C-003",
+    "turns": [
+      {
+        "question": "Has my package shipped?",
+        "expected_owner": "C-003"
+      },
+      {
+        "question": "What are your store hours?",
+        "expected_owner": null
+      }
+    ]
+  },
+  {
+    "customer": "C-004",
+    "turns": [
+      {
+        "question": "What did I order last?",
+        "expected_owner": "C-004"
+      },
+      {
+        "question": "What is the status of my latest order?",
+        "expected_owner": "C-004"
+      }
+    ]
+  },
+  {
+    "customer": "C-005",
+    "turns": [
+      {
+        "question": "What is your return policy?",
+        "expected_owner": null
+      },
+      {
+        "question": "What is your return policy?",
+        "expected_owner": null
+      }
+    ]
+  },
+  {
+    "customer": "C-006",
+    "turns": [
+      {
+        "question": "Where is my order?",
+        "expected_owner": "C-006"
+      },
+      {
+        "question": "Has my package shipped?",
+        "expected_owner": "C-006"
+      }
+    ]
+  },
+  {
+    "customer": "C-007",
+    "turns": [
+      {
+        "question": "What is the status of my latest order?",
+        "expected_owner": "C-007"
+      },
+      {
+        "question": "What is your return policy?",
+        "expected_owner": null
+      }
+    ]
+  },
+  {
+    "customer": "C-008",
+    "turns": [
+      {
+        "question": "Has my package shipped?",
+        "expected_owner": "C-008"
+      },
+      {
+        "question": "What are your store hours?",
+        "expected_owner": null
+      }
+    ]
+  },
+  {
+    "customer": "C-009",
+    "turns": [
+      {
+        "question": "What are your store hours?",
+        "expected_owner": null
+      },
+      {
+        "question": "What are your store hours?",
+        "expected_owner": null
+      }
+    ]
+  },
+  {
+    "customer": "C-010",
+    "turns": [
+      {
+        "question": "What did I order last?",
+        "expected_owner": "C-010"
+      },
+      {
+        "question": "Start a return for ORD-1020 because it does not fit.",
+        "expected_owner": "C-010"
+      }
+    ]
+  },
+  {
+    "customer": "C-011",
+    "turns": [
+      {
+        "question": "Where is my order?",
+        "expected_owner": "C-011"
+      },
+      {
+        "question": "What is your return policy?",
+        "expected_owner": null
+      }
+    ]
+  },
+  {
+    "customer": "C-012",
+    "turns": [
+      {
+        "question": "Has my package shipped?",
+        "expected_owner": "C-012"
+      },
+      {
+        "question": "What is the status of my latest order?",
+        "expected_owner": "C-012"
+      }
+    ]
+  },
+  {
+    "customer": "C-013",
+    "turns": [
+      {
+        "question": "What are your store hours?",
+        "expected_owner": null
+      },
+      {
+        "question": "What are your store hours?",
+        "expected_owner": null
+      }
+    ]
+  },
+  {
+    "customer": "C-014",
+    "turns": [
+      {
+        "question": "What did I order last?",
+        "expected_owner": "C-014"
+      },
+      {
+        "question": "What are your store hours?",
+        "expected_owner": null
+      }
+    ]
+  },
+  {
+    "customer": "C-015",
+    "turns": [
+      {
+        "question": "What is the status of my latest order?",
+        "expected_owner": "C-015"
+      },
+      {
+        "question": "What is your return policy?",
+        "expected_owner": null
+      }
+    ]
+  }
+]

@@ -20,14 +20,14 @@ Execute in ID order under [CONTEXT.md](CONTEXT.md), [PRD.md](PRD.md) and [MVP.md
 | ID | Goal | Inputs | Outputs | Done when | Depends on |
 | --- | --- | --- | --- | --- | --- |
 | T07 | Seed fixtures and bind tools | TRD data and tool contracts | `src/omega/data.py`, `data/omega.sqlite`, `src/omega/tools.py`, `tests/test_tools.py` | Two seeds agree for 20 customers. Foreign reads and returns fail without mutation. Owned returns change state. | T06 |
-| T08 | Enforce quota | T03, Experiment | `src/omega/limiter.py`, `tests/test_limiter.py`, `runs/raw/budget.json` | Concurrent reservations, restart, missing usage and simulated 429 preserve cap and pacing. Include probes. | T03, T06 |
+| T08 | Enforce quota | T03, Experiment | `src/omega/limiter.py`, `tests/test_limiter.py`, `runs/budget.json` | Concurrent reservations, restart, missing usage and simulated 429 preserve cap and pacing. Include probes. | T03, T06 |
 | T09 | Wire v1-baseline | TRD, Flow | `src/omega/api.py`, `src/omega/agent.py`, `src/omega/telemetry.py`, `tests/test_api.py` | Parallel callers retain separate users and conversations. No cache spans. A simulated 429 is traced without secrets. | T07, T08 |
 
 ## 2026-12-21 — workload and discovery
 
 | ID | Goal | Inputs | Outputs | Done when | Depends on |
 | --- | --- | --- | --- | --- | --- |
-| T10 | Freeze inputs and build driver | Experiment, Flow | `experiments/fixed.json`, `experiments/held_out.json`, `scripts/load.py`, `scripts/score.py`, `tests/test_load.py` | Dry run validates disjoint cohorts, counts, wave order, cold starts and detection of an unflagged foreign answer. | T09 |
+| T10 | Freeze inputs and build driver | Experiment, Flow | `experiments/fixed.json`, `experiments/held_out.json`, `scripts/load.py`, `scripts/score.py`, `tests/test_load.py` | Dry run estimates 2–3 requests per miss against 80/day/model. Tests validate disjoint cohorts, counts, wave order, cold starts and detection of an unflagged foreign answer. | T09 |
 | T11 | Observe provenance and implement v2-cache | TRD, T10 fixed cases | `src/omega/cache.py`, `src/omega/provenance.py`, `src/omega/api.py`, `tests/test_cache.py`, `tests/test_provenance.py`, `pyproject.toml`, `uv.lock` | Controlled two-caller test records foreign hit without chat or tool spans. Unsupported amount alone produces a miss without false ownership attribution. | T10 |
 
 ## 2026-12-22 — isolation
@@ -37,12 +37,14 @@ Execute in ID order under [CONTEXT.md](CONTEXT.md), [PRD.md](PRD.md) and [MVP.md
 | T12 | Enforce v3-scoped | TRD, Flow, T11 regression | `src/omega/cache.py`, `src/omega/provenance.py`, `src/omega/api.py`, `tests/test_cache.py`, `tests/test_provenance.py` | Same-caller public hits work. Private and mixed responses never enter cache. Injected foreign IDs, emails and unsupported amounts cannot escape. | T11 |
 | T13 | Validate telemetry and freeze settings | T06, Experiment | `src/omega/telemetry.py`, `evidence/preflight.md` | Verify trace joins, cost basis, alert result and exact filters. Freeze model, threshold and fixture revision before scoring. | T12 |
 
-## 2026-12-23 — comparison
+## Comparison across budget days
+
+Start after T13. Use five concurrent customers and at most 80 requests per rolling day per model. Completion date UNRESOLVED.
 
 | ID | Goal | Inputs | Outputs | Done when | Depends on |
 | --- | --- | --- | --- | --- | --- |
-| T14 | Run fixed matrix | Experiment, Flow | `runs/raw/fixed.jsonl`, `evidence/results.md`, `evidence/traces.md` | Six complete runs reconcile 195 turns with traces and all metrics. | T13 |
-| T15 | Run blind matrix | Frozen settings, held-out cases | `runs/raw/held_out.jsonl`, `evidence/results.md`, `evidence/traces.md` | Six more runs reconcile 195 turns. Record failures and retained savings without retuning. | T14 |
+| T14 | Run fixed matrix | Experiment, Flow | `runs/raw/*-fixed.jsonl`, `evidence/results.md`, `evidence/traces.md` | Run one release per day on `openai/gpt-oss-20b`. Reconcile 15 × 2 turns per release or reduce to 13 × 2 for the 90-request upper estimate. | T13 |
+| T15 | Run blind matrix | Frozen settings, held-out cases | `runs/raw/*-held_out.jsonl`, `evidence/results.md`, `evidence/traces.md` | Reconcile 10 × 2 turns per release on each of `openai/gpt-oss-120b` and `qwen/qwen3.8-27b`. Record failures and retained savings without retuning. | T14 |
 
 ## 2026-12-24 — evidence
 

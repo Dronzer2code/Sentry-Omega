@@ -9,8 +9,8 @@ Recorded results of go/no-go checks (docs/TASKS.md T01–T06). Facts here overri
 - `gen_ai.conversation.id` (from `sentry_sdk.ai.set_conversation_id`) and `user.id` (from `set_user`) are present on chat spans: GO.
 - T02 Groq tool calling, model `openai/gpt-oss-20b`: GO. Tool `lookup_orders` called and its result used. 2 requests, 386 input / 96 output tokens (18 reasoning), 1.03 s.
 - T03 rate-limit headers readable: GO. Headers: `x-ratelimit-limit-requests`, `x-ratelimit-remaining-requests`, `x-ratelimit-reset-requests`, `x-ratelimit-limit-tokens`, `x-ratelimit-remaining-tokens`, `x-ratelimit-reset-tokens`.
-- T04 cache spans in Caches insights: PENDING.
-- T05 monitor on custom attribute: PENDING.
+- T04 GO. Sentry API verified `cache.get` and `cache.put` on 2026-12-19. Cache-hit trace `35a3d5bf1fa8442c98f07e8a58e5c39b` includes the conversation ID (see [F3](findings.md)). Visibility in Caches insights is UNKNOWN.
+- T05 GO for monitor configuration. Verified enabled Sentry monitor `11327050` for `leak-agent-backend` on `events_analytics_platform` spans across environments. Filter `tags[tenant.crossed,boolean]:true`, threshold `count(span.duration) > 0` in 300 seconds. The filter matched only the leaked turn in the two-turn `dev-load` check. Alert firing is UNKNOWN.
 
 ## VERIFIED GROQ FREE-TIER LIMITS (this account)
 - Requests: 100 per day PER MODEL (rolling; one request refills every 14m24s).
@@ -20,6 +20,6 @@ Recorded results of go/no-go checks (docs/TASKS.md T01–T06). Facts here overri
 ## BUDGET RULES (MUST)
 - `openai/gpt-oss-20b` is the MEASURED model. It MUST be used only for measured experiment runs (all three releases), so comparisons share one model.
 - Development and tests MUST use `openai/gpt-oss-120b` or `qwen/qwen3.8-27b`, or a fake model in unit tests.
-- One agent turn costs ~2 requests (tool call + answer). A cache hit costs 0 requests.
+- One agent turn typically costs 2–3 requests (tool call + answer). A cache hit costs 0 requests.
 - Measured runs per release MUST fit ≤ 80 requests of `gpt-oss-20b` per day (keep 20 spare).
 - Limiter MUST stop a run before the daily request budget is exhausted and MUST pace to stay under 8,000 TPM.

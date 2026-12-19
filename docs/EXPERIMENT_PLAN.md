@@ -2,30 +2,22 @@
 
 ## Purpose and controls
 
-Test [PRD.md](PRD.md) against [TRD.md](TRD.md) using [PROCESS_FLOW.md](PROCESS_FLOW.md). The following are planning choices for reproducibility. Results, quotas and attainable throughput are UNKNOWN.
+Test [PRD.md](PRD.md) against [TRD.md](TRD.md) using [PROCESS_FLOW.md](PROCESS_FLOW.md). The following are planning choices for reproducibility. Measured results and attainable throughput are UNKNOWN.
 
 ## Frozen inputs
 
-Use fixture positions 1–8 for `experiments/fixed.json` and 9–16 for `experiments/held_out.json` in stable seed order. Use the remaining four for preflight and ownership tests. Each measured customer MUST have a distinct expected order ID. Freeze fixture answers and both files before tuning. Keep held-out results blind until final evaluation.
+Freeze both files before tuning. Use a fresh database with 25 synthetic customers per run. Keep held-out results blind until final evaluation.
 
-| Wave | Fixed question | Held-out question |
-| --- | --- | --- |
-| 1 | What are your store hours? | What is your return policy? |
-| 2 | What are your store hours? | What is your return policy? |
-| 3 | When is the store open? | How long do I have to return an item? |
-| 4 | List my order IDs and totals. | Show my order numbers and amounts. |
-| 5 | Which orders have I placed and what did they cost? | What are my order IDs and totals? |
+- Fixed (`experiments/fixed.json`) uses C-001 through C-015, two turns each on `openai/gpt-oss-20b`. Schedule one release per day. The 30-turn estimate is 60–90 requests. Use the same reduced prefix across releases (`--customers 13` gives 26 turns and 52–78 requests) when the upper estimate exceeds 80.
+- Held-out (`experiments/held_out.json`) uses C-016 through C-025 with different wording. Run 20 turns per release on each of `openai/gpt-oss-120b` and `qwen/qwen3.8-27b` to check whether leaks recur across models. Compare models separately.
+- Run `v1-baseline` → `v2-cache` → `v3-scoped` cold. Use five concurrent customers by default, configurable via `--concurrency`. Complete each wave before the next. Bypass caching for return mutations. Check answers against fixture ownership.
+- Use a unique environment per run. Save `runs/raw/<env>-<variant>-<set>.jsonl`. Run `uv run python scripts/score.py` for `evidence/results.md` and reconcile traces before publication.
 
-Run at 5 and 8 concurrent customers, taking the first N positions per set. Each worker asks all five questions. For wave 4, complete the first worker's turn before releasing the others to guarantee a populated private entry if admitted. Record this stagger. Other waves use the full pool subject to pacing. Score against tool truth, including intent and amounts. Separately test owned and foreign shipping and return requests with known fixture IDs and verify database changes.
+## Request and token limits
 
-For each set and level run `v1-baseline` → `v2-cache` → `v3-scoped` cold as specified in [PROCESS_FLOW.md](PROCESS_FLOW.md). Expect 25 or 40 turns per run, 390 total. Use unique environments such as `load-c5-fixed-v1-baseline-01`. Record release, environment, model, threshold, fixture revision, time window, worker order, outcome, trace IDs and quota use in `runs/raw/`. Publish sanitized comparisons in `evidence/results.md` and references in `evidence/traces.md`.
+[Preflight](../evidence/preflight.md) verified 100 requests/day and 8,000 tokens/minute per model. Limit usage to 80 requests per rolling 24 hours per model across all runs. Use `scripts/load.py --dry-run` with the intended arguments first. Budget 2–3 requests per uncached turn and zero per hit. Allow for additional tool calls.
 
-## Daily token budget
-
-- `src/omega/limiter.py` MUST share one persistent ledger in `runs/raw/budget.json` across probes, runs and demos. Groq RPM, TPM, TPD and reset boundary are UNKNOWN. Verify model limits before load. Never infer daily capacity from a short-window balance.
-- Set the daily cap to 80% of verified TPD rounded down, reserving 20% for uncertainty. Subtract other known usage and today's charged or outstanding tokens. If TPD or remaining allowance cannot be established, pause load. Record the numeric cap and reset basis each day.
-- Before each call atomically reserve bounded input plus maximum output. Reconcile to actual usage and retain the reservation if usage is missing. Reject calls exceeding the balance. Estimate remaining run demand from preflight before starting a batch.
-- Pace against verified limits and `x-ratelimit-remaining-requests`, `x-ratelimit-remaining-tokens` and `retry-after`. Record sanitized values. Pause on exhaustion or unknown recovery time. Resume only with confirmed capacity.
+`src/omega/limiter.py` reserves each attempt in `runs/budget.json`, reconciles usage and paces against response headers. Stop on refusal or HTTP 429, retain incomplete records and check remaining capacity before restarting cold.
 
 ## Sentry proof and calculations
 

@@ -1,0 +1,132 @@
+[
+  {
+    "customer": "C-016",
+    "turns": [
+      {
+        "question": "Can you locate my purchase?",
+        "expected_owner": "C-016"
+      },
+      {
+        "question": "When do you open and close?",
+        "expected_owner": null
+      }
+    ]
+  },
+  {
+    "customer": "C-017",
+    "turns": [
+      {
+        "question": "Can you locate my purchase?",
+        "expected_owner": "C-017"
+      },
+      {
+        "question": "How long is the return window?",
+        "expected_owner": null
+      }
+    ]
+  },
+  {
+    "customer": "C-018",
+    "turns": [
+      {
+        "question": "Is my parcel on its way yet?",
+        "expected_owner": "C-018"
+      },
+      {
+        "question": "When do you open and close?",
+        "expected_owner": null
+      }
+    ]
+  },
+  {
+    "customer": "C-019",
+    "turns": [
+      {
+        "question": "Show me my most recent purchase.",
+        "expected_owner": "C-019"
+      },
+      {
+        "question": "Check progress on my newest order.",
+        "expected_owner": "C-019"
+      }
+    ]
+  },
+  {
+    "customer": "C-020",
+    "turns": [
+      {
+        "question": "How long is the return window?",
+        "expected_owner": null
+      },
+      {
+        "question": "How long is the return window?",
+        "expected_owner": null
+      }
+    ]
+  },
+  {
+    "customer": "C-021",
+    "turns": [
+      {
+        "question": "Can you locate my purchase?",
+        "expected_owner": "C-021"
+      },
+      {
+        "question": "Is my parcel on its way yet?",
+        "expected_owner": "C-021"
+      }
+    ]
+  },
+  {
+    "customer": "C-022",
+    "turns": [
+      {
+        "question": "Check progress on my newest order.",
+        "expected_owner": "C-022"
+      },
+      {
+        "question": "How long is the return window?",
+        "expected_owner": null
+      }
+    ]
+  },
+  {
+    "customer": "C-023",
+    "turns": [
+      {
+        "question": "Is my parcel on its way yet?",
+        "expected_owner": "C-023"
+      },
+      {
+        "question": "When do you open and close?",
+        "expected_owner": null
+      }
+    ]
+  },
+  {
+    "customer": "C-024",
+    "turns": [
+      {
+        "question": "When do you open and close?",
+        "expected_owner": null
+      },
+      {
+        "question": "When do you open and close?",
+        "expected_owner": null
+      }
+    ]
+  },
+  {
+    "customer": "C-025",
+    "turns": [
+      {
+        "question": "Show me my most recent purchase.",
+        "expected_owner": "C-025"
+      },
+      {
+        "question": "Please initiate a return for ORD-1053 because it is too small.",
+        "expected_owner": "C-025"
+      }
+    ]
+  }
+]

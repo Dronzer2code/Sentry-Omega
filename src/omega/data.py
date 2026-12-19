@@ -21,7 +21,7 @@ def connect():
         yield db
 
 
-def seed():
+def seed(names=NAMES):
     DB.parent.mkdir(parents=True, exist_ok=True)
     with connect() as db:
         db.executescript("""
@@ -38,7 +38,7 @@ def seed():
             );
         """)
         number = 1000
-        for i, name in enumerate(NAMES, 1):
+        for i, name in enumerate(names, 1):
             customer = f"C-{i:03}"
             db.execute("INSERT INTO customers VALUES (?, ?, ?, ?)", (
                 customer, name, f"shopper{i:02}@example.com", f"{i} Orbit Lane, Fiction Bay",

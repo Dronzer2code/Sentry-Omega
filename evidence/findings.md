@@ -41,3 +41,8 @@ Running log of verified findings for the DEV post (docs/SUBMISSION_PLAN.md). Eac
 - Sentry `gen_ai.chat` and Groq `http.client` spans had p50 ≈ 0.5–0.7 s but p95 ≈ 59–60 s in every release (v1-baseline max 120.5 s). Cause: the client-side rate limiter waits inside the httpx request hook, i.e. inside the model-call span, so the wait was attributed to "model latency".
 - Fix (2026-12-19, after runs m1-20261219 v1, h1-qwen, h2-120b-v2): the wait is now its own span `omega.ratelimit.wait` ("Groq free-tier wait") and each request carries `omega.groq.queue_ms`. Runs before the fix: report p50 only for model latency and say p95 is queue-contaminated.
 - Dashboard: https://subarnas-org.sentry.io/dashboard/11144349/ (script `scripts/create_dashboard.py`).
+
+## F10 — v3-scoped closes the leak on the held-out set, and the fix has a measurable price (2026-12-19, VERIFIED, openai/gpt-oss-120b)
+- Run `h2-120b-20261219-v3` (v3-scoped, held-out C-016..C-025, 10 customers × 2 turns, concurrency 5): 20/20 turns completed, 0 leaks, `tenant.crossed` 0, provenance misses 0, guard agreement 20/20. Model latency p50/p95 496/828 ms, measured after the F9 wait-span fix, so no queue time is included.
+- Same model and set on v2-cache (`h2-120b-20261219-v2`): 5 leaks out of 20 turns (25%), cache hit rate 63.2%.
+- Price of scoping: the cache hit rate falls from 63.2% to 5.3% (1/19, a public-tool answer). Tokens per turn rise from 428 to 925, requests per turn from 0.80 to 1.95, and USD per turn from 0.00007247 to 0.00017093 (about 2.4×). Most of v2's "savings" came from serving one customer's answer to another customer.

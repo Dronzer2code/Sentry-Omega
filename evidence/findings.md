@@ -46,3 +46,9 @@ Running log of verified findings for the DEV post (docs/SUBMISSION_PLAN.md). Eac
 - Run `h2-120b-20261219-v3` (v3-scoped, held-out C-016..C-025, 10 customers × 2 turns, concurrency 5): 20/20 turns completed, 0 leaks, `tenant.crossed` 0, provenance misses 0, guard agreement 20/20. Model latency p50/p95 496/828 ms, measured after the F9 wait-span fix, so no queue time is included.
 - Same model and set on v2-cache (`h2-120b-20261219-v2`): 5 leaks out of 20 turns (25%), cache hit rate 63.2%.
 - Price of scoping: the cache hit rate falls from 63.2% to 5.3% (1/19, a public-tool answer). Tokens per turn rise from 428 to 925, requests per turn from 0.80 to 1.95, and USD per turn from 0.00007247 to 0.00017093 (about 2.4×). Most of v2's "savings" came from serving one customer's answer to another customer.
+
+## F11 — measured v2-cache on the fixed set: looks cheaper, leaks 15% of turns (2026-12-19, VERIFIED, openai/gpt-oss-20b)
+- Run `m1-20261220-v2` (v2-cache, fixed set, 10 customers × 2 turns, concurrency 5): 20/20 turns completed. Cache hit rate 63.2% (12/19). Tokens per turn 364, requests per turn 0.70, USD per completed turn 0.00006215. Model p50/p95 674/1679 ms (queue excluded).
+- Against v1-baseline `m1-20261219` (same model and set): 982 tokens/turn, 2.0 requests/turn, USD 0.00011530 per completed turn, 0 leaks. On a cost dashboard v2 looks like a 46% saving and a 63% drop in tokens.
+- Cost of that saving: 3 independent leaks out of 20 turns (15%), 5 foreign facts, `tenant.crossed` on 3 turns, guard agreement 20/20. Leak traces: `195c841d321a49209b439020b297df47` (C-006, turn 1), `44ae8dea7a424a05b27ede16371f0839` (C-010, turn 1), `49d4d710dda94da8b13a5ca5b475eaa5` (C-004, turn 2).
+- Measured v3-scoped is still pending. It is limited by the local 80-call/24 h ledger for gpt-oss-20b, which frees up at 2026-12-20 15:55 IST.

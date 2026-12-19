@@ -1,0 +1,23 @@
+# preflight.md
+
+## PURPOSE
+Recorded results of go/no-go checks (docs/TASKS.md T01–T06). Facts here override UNKNOWN items in docs/TRD.md and docs/EXPERIMENT_PLAN.md.
+
+## RESULTS (2026-12-19)
+- T01 agent run via OpenAI Agents SDK 0.28.0 + Groq + sentry-sdk 3.1.0 `OpenAIAgentsIntegration`: GO. Run completed, events flushed to `leak-agent-backend`. Visual confirmation in Sentry UI: UNRESOLVED (needs Sentry API token or manual check).
+- T02 Groq tool calling, model `openai/gpt-oss-20b`: GO. Tool `lookup_orders` called and its result used. 2 requests, 386 input / 96 output tokens (18 reasoning), 1.03 s.
+- T03 rate-limit headers readable: GO. Headers: `x-ratelimit-limit-requests`, `x-ratelimit-remaining-requests`, `x-ratelimit-reset-requests`, `x-ratelimit-limit-tokens`, `x-ratelimit-remaining-tokens`, `x-ratelimit-reset-tokens`.
+- T04 cache spans in Caches insights: PENDING.
+- T05 monitor on custom attribute: PENDING.
+
+## VERIFIED GROQ FREE-TIER LIMITS (this account)
+- Requests: 100 per day PER MODEL (rolling; one request refills every 14m24s).
+- Tokens: 8,000 per minute per model.
+- Chat models available: `openai/gpt-oss-20b`, `openai/gpt-oss-120b`, `openai/gpt-oss-safeguard-20b`, `qwen/qwen3.8-27b`, `allam-2-7b`. (`llama-3.1-8b-instant`, `qwen/qwen3-32b` NOT available: 404.)
+
+## BUDGET RULES (MUST)
+- `openai/gpt-oss-20b` is the MEASURED model. It MUST be used only for measured experiment runs (all three releases), so comparisons share one model.
+- Development and tests MUST use `openai/gpt-oss-120b` or `qwen/qwen3.8-27b`, or a fake model in unit tests.
+- One agent turn costs ~2 requests (tool call + answer). A cache hit costs 0 requests.
+- Measured runs per release MUST fit ≤ 80 requests of `gpt-oss-20b` per day (keep 20 spare).
+- Limiter MUST stop a run before the daily request budget is exhausted and MUST pace to stay under 8,000 TPM.

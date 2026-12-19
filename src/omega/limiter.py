@@ -91,9 +91,10 @@ class Limiter:
             await self.sleep(wait)
 
     async def request(self, request: httpx.Request):
-        # Conservative UTF-8 byte bound plus template overhead and capped completion.
+        # ~3 bytes per token for JSON-heavy prompts, plus template overhead and capped completion.
+        # (Bytes-as-tokens over-reserved ~5x and paced turns to ~2 minutes; measured 2026-12-19.)
         request.extensions["omega.reservation"] = await self.reserve(
-            len(request.content) + 256 + MAX_OUTPUT
+            len(request.content) // 3 + 256 + MAX_OUTPUT
         )
 
     async def response(self, response: httpx.Response):

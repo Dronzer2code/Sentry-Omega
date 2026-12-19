@@ -87,8 +87,13 @@ async def run(args, cases, desk, output):
         try:
             result = await desk.turn(customer, conversation, question)
         except Exception as exc:
-            stopped = True
-            row.update(status=failure(exc), error_type=type(exc).__name__)
+            status = failure(exc)
+            # Only budget exhaustion stops the run; model/tool errors are data (broken tool calls).
+            stopped = stopped or status == "budget_stop"
+            row.update(status=status, error_type=type(exc).__name__)
+            if getattr(exc, "status_code", None) is not None:  # provider API error text only
+                row["error"] = re.sub(r"(gsk_|sntr)\w+", "[redacted]", str(exc))[:400]
+            sentry_sdk.capture_exception(exc)
         else:
             row.update(asdict(result), status="ok",
                        independent_leak=independent_leak(result.answer, customer, index))

@@ -23,3 +23,16 @@ Running log of verified findings for the DEV post (docs/SUBMISSION_PLAN.md). Eac
 
 ## F5 — model emits U+2011 non-breaking hyphen in order ids ("ORD‑1001") (2026-12-19, OBSERVED)
 - Provenance extraction must normalize hyphens; it currently does (crossed detected). Keep a unit test.
+
+## F6 — a leaked cache answer poisons the conversation history (2026-12-19, VERIFIED, held-out set, qwen/qwen3.8-27b)
+- Run `h1-qwen-20261219`, release v2-cache, held-out customers C-016..C-025 (never seen by the fixed set).
+- Turn 1, C-021 "Can you locate my purchase?" → cache hit from C-016: answer lists ORD-1034, ORD-1035 and `shopper16@example.com` (C-016's email). 0 requests. Trace `e594537b038c4bd49e39912db9e858ae`.
+- Turn 2, C-021 "Is my parcel on its way yet?" → NOT a cache hit; a real agent run (2 requests, 1,674 tokens). The model took ORD-1035 from the poisoned history and called `get_shipping_status` on it; the tool's ownership check refused; the reply still repeats both foreign order ids. Trace `d3b08ba3116b476fac2c541f0a06094f`.
+- Meaning: invalidating the cache entry is not enough; once a foreign answer enters a conversation, later uncached turns keep leaking. Tool-level authorization limited the damage (no shipping details) but did not stop the text leak. v3 fix MUST also keep foreign facts out of history (guard runs before history append — verify).
+- Totals for this run: 17/20 turns completed, cache hit rate 62.5%, 4 leaks, guard agreement 17/17.
+
+## F7 — open-weight tool calling fails under Groq ("Failed to call a function") (2026-12-19, VERIFIED)
+- qwen/qwen3.8-27b, C-023 turn 1: `400 Failed to call a function. Please adjust your prompt. See 'failed_generation'`. Recorded as status `error`, captured to Sentry. Bonus "broken tool calls" candidate.
+
+## F8 — Groq free tier also enforces 10 requests/minute (2026-12-19, VERIFIED from 429 text)
+- `429 ... requests per minute (RPM): Limit 10`. Limiter now caps at 10 RPM. Turn latency in load runs includes limiter/queue waits (~60 s outliers); model latency MUST be reported from `gen_ai.chat` span durations, queueing separately.

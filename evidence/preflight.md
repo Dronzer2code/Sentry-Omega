@@ -11,6 +11,7 @@ Recorded results of go/no-go checks (docs/TASKS.md T01–T06). Facts here overri
 - T03 rate-limit headers readable: GO. Headers: `x-ratelimit-limit-requests`, `x-ratelimit-remaining-requests`, `x-ratelimit-reset-requests`, `x-ratelimit-limit-tokens`, `x-ratelimit-remaining-tokens`, `x-ratelimit-reset-tokens`.
 - T04 GO. Sentry API verified `cache.get` and `cache.put` on 2026-12-19. Cache-hit trace `35a3d5bf1fa8442c98f07e8a58e5c39b` includes the conversation ID (see [F3](findings.md)). Visibility in Caches insights is UNKNOWN.
 - T05 GO for monitor configuration. Verified enabled Sentry monitor `11327050` for `leak-agent-backend` on `events_analytics_platform` spans across environments. Filter `tags[tenant.crossed,boolean]:true`, threshold `count(span.duration) > 0` in 300 seconds. The filter matched only the leaked turn in the two-turn `dev-load` check. Alert firing is UNKNOWN.
+- Dashboard: id 11144349, https://subarnas-org.sentry.io/dashboard/11144349/ — 8 span widgets (tenant.crossed by release/environment, cache.get hit/miss, gen_ai.chat p50/p95, calls+tokens, cost, free-tier wait, cache-served turns). Queries verified via Events API 2026-12-19.
 
 ## VERIFIED GROQ FREE-TIER LIMITS (this account)
 - Requests: 100 per day PER MODEL (rolling; one request refills every 14m24s).

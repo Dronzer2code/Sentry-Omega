@@ -36,3 +36,8 @@ Running log of verified findings for the DEV post (docs/SUBMISSION_PLAN.md). Eac
 
 ## F8 — Groq free tier also enforces 10 requests/minute (2026-12-19, VERIFIED from 429 text)
 - `429 ... requests per minute (RPM): Limit 10`. Limiter now caps at 10 RPM. Turn latency in load runs includes limiter/queue waits (~60 s outliers); model latency MUST be reported from `gen_ai.chat` span durations, queueing separately.
+
+## F9 — my latency numbers included free-tier queueing (2026-12-19, VERIFIED) — "what I got wrong" candidate
+- Sentry `gen_ai.chat` and Groq `http.client` spans had p50 ≈ 0.5–0.7 s but p95 ≈ 59–60 s in every release (v1-baseline max 120.5 s). Cause: the client-side rate limiter waits inside the httpx request hook, i.e. inside the model-call span, so the wait was attributed to "model latency".
+- Fix (2026-12-19, after runs m1-20261219 v1, h1-qwen, h2-120b-v2): the wait is now its own span `omega.ratelimit.wait` ("Groq free-tier wait") and each request carries `omega.groq.queue_ms`. Runs before the fix: report p50 only for model latency and say p95 is queue-contaminated.
+- Dashboard: https://subarnas-org.sentry.io/dashboard/11144349/ (script `scripts/create_dashboard.py`).

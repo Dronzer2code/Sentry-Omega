@@ -64,6 +64,7 @@ class Limiter:
     async def reserve(self, tokens):
         if not 0 < tokens <= TPM:
             raise BudgetExceeded("Request exceeds the minute token allowance")
+        self.queued_ms = 0.0
         while True:
             with self.ledger() as state:
                 now = self.clock()
@@ -91,7 +92,12 @@ class Limiter:
                     if now < state.get("refill", 0):
                         state["spendable"] -= 1
                     return key
-            await self.sleep(wait)
+            # Free-tier queueing is visible in the waterfall as its own span, not hidden in model latency.
+            started = time.perf_counter()
+            with sentry_sdk.start_span(name="Groq free-tier wait", attributes={
+                "sentry.op": "omega.ratelimit.wait", "omega.groq.wait_seconds": round(wait, 3)}):
+                await self.sleep(wait)
+            self.queued_ms += (time.perf_counter() - started) * 1000
 
     async def request(self, request: httpx.Request):
         # ~3 bytes per token for JSON-heavy prompts, plus template overhead and capped completion.
@@ -99,6 +105,8 @@ class Limiter:
         request.extensions["omega.reservation"] = await self.reserve(
             len(request.content) // 3 + 256 + MAX_OUTPUT
         )
+        if span := sentry_sdk.get_current_span():
+            span.set_attribute("omega.groq.queue_ms", round(self.queued_ms, 1))
 
     async def response(self, response: httpx.Response):
         now = self.clock()

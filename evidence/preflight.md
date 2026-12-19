@@ -4,7 +4,9 @@
 Recorded results of go/no-go checks (docs/TASKS.md T01–T06). Facts here override UNKNOWN items in docs/TRD.md and docs/EXPERIMENT_PLAN.md.
 
 ## RESULTS (2026-12-19)
-- T01 agent run via OpenAI Agents SDK 0.28.0 + Groq + sentry-sdk 3.1.0 `OpenAIAgentsIntegration`: GO. Run completed, events flushed to `leak-agent-backend`. Visual confirmation in Sentry UI: UNRESOLVED (needs Sentry API token or manual check).
+- T01 agent run via OpenAI Agents SDK 0.28.0 + Groq + sentry-sdk 3.1.0 `OpenAIAgentsIntegration`: GO. Verified via Sentry API (`scripts/sentry_api.py`, spans dataset): spans `gen_ai.invoke_agent` ("invoke_agent Omega Desk"), `gen_ai.chat` ("chat openai/gpt-oss-20b") with `gen_ai.usage.input_tokens`/`output_tokens`, `gen_ai.execute_tool` ("execute_tool lookup_orders"), `http.client` to Groq. Sentry org slug `subarnas-org`, project `leak-agent-backend` id 4512627551961088, `leak-agent-web` id 4512627569917952.
+- Cost: Sentry prices `openai/gpt-oss-20b` automatically (`gen_ai.cost.total_tokens` ≈ $0.00004–0.00006 per chat span). No manual cost needed.
+- `gen_ai.conversation.id` (from `sentry_sdk.ai.set_conversation_id`) and `user.id` (from `set_user`) are present on chat spans: GO.
 - T02 Groq tool calling, model `openai/gpt-oss-20b`: GO. Tool `lookup_orders` called and its result used. 2 requests, 386 input / 96 output tokens (18 reasoning), 1.03 s.
 - T03 rate-limit headers readable: GO. Headers: `x-ratelimit-limit-requests`, `x-ratelimit-remaining-requests`, `x-ratelimit-reset-requests`, `x-ratelimit-limit-tokens`, `x-ratelimit-remaining-tokens`, `x-ratelimit-reset-tokens`.
 - T04 cache spans in Caches insights: PENDING.

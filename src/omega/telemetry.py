@@ -1,0 +1,51 @@
+import os
+from contextlib import contextmanager, nullcontext
+
+import agents
+import sentry_sdk
+import sentry_sdk.ai
+from sentry_sdk.integrations.openai_agents import OpenAIAgentsIntegration
+
+from . import VARIANTS
+
+
+def init(variant, environment=None):
+    if variant not in VARIANTS:
+        raise ValueError("Unknown release variant")
+    agents.set_tracing_disabled(True)
+    return sentry_sdk.init(
+        dsn=os.environ["SENTRY_DSN_BACKEND"],
+        environment=environment or os.environ["SENTRY_ENVIRONMENT"],
+        release=f"omega-desk@{variant}",
+        traces_sample_rate=1.0,
+        trace_propagation_targets=[],
+        integrations=[OpenAIAgentsIntegration()],
+        data_collection={
+            "gen_ai": {"inputs": True, "outputs": True},
+            "http_headers": {"request": {"mode": "allowlist", "terms": []}},
+            "http_bodies": [], "stack_frame_variables": False,
+        },
+    )
+
+
+@contextmanager
+def turn_span(customer_id, conversation_id, variant):
+    with sentry_sdk.isolation_scope():
+        sentry_sdk.set_user({"id": customer_id})
+        sentry_sdk.ai.set_conversation_id(conversation_id)
+        scope = sentry_sdk.get_current_scope()
+        # FastAPI already owns the server span. Direct driver calls need a root.
+        server = scope._server_segment_span
+        if server is None:
+            scope.set_new_propagation_context()
+        manager = nullcontext(server) if server is not None else sentry_sdk.start_span(
+            name="Omega Desk turn", attributes={"sentry.op": "omega.turn"}, parent_span=None,
+        )
+        with manager as span:
+            span.set_attributes({
+                "omega.customer_id": customer_id,
+                "omega.release_variant": variant,
+                "gen_ai.conversation.id": conversation_id,
+                "user.id": customer_id,
+            })
+            yield span

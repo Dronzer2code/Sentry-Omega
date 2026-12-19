@@ -4,4 +4,8 @@ __pycache__/
 *.pyc
 data/*.sqlite
 runs/raw/
+runs/budget.*
+.pytest_cache/
+*.egg-info/
+.uv-cache/
 .fastembed_cache/

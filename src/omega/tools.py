@@ -89,3 +89,15 @@ def get_store_hours(ctx: RunContextWrapper[RequestContext]) -> str:
 
 
 TOOLS = [lookup_orders, get_shipping_status, start_return, get_return_policy, get_store_hours]
+
+
+def _groq_compatible(tool):
+    # Groq rejects `"required": []` when `properties` is empty ("'required' present but 'properties' is missing").
+    schema = tool.params_json_schema
+    if not schema.get("properties"):
+        schema.pop("required", None)
+    return tool
+
+
+for _tool in (lookup_orders, get_return_policy, get_store_hours):
+    _groq_compatible(_tool)

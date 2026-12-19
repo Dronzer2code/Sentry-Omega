@@ -32,6 +32,33 @@ async def test_concurrent_budget_and_restart():
     await a.reserve(100)
 
 
+async def test_full_cap_is_per_model_and_rolling():
+    clock = Clock()
+    limiter = clock.limiter()
+    for _ in range(80):
+        await limiter.reserve(1)
+    clock.now = 86399
+    with pytest.raises(BudgetExceeded):
+        await clock.limiter().reserve(1)
+    await clock.limiter("other").reserve(1)
+    clock.now = 86400
+    await limiter.reserve(1)
+
+
+async def test_external_usage_keeps_spare_requests():
+    clock = Clock()
+    limiter = clock.limiter()
+    request = httpx.Request("POST", "https://example.com")
+    await limiter.response(httpx.Response(200, request=request, json={}, headers={
+        "x-ratelimit-remaining-requests": "21", "x-ratelimit-reset-requests": "14m24s",
+    }))
+    await limiter.reserve(100)
+    with pytest.raises(BudgetExceeded):
+        await clock.limiter().reserve(100)
+    clock.now = 864
+    await limiter.reserve(100)
+
+
 async def test_pacing_missing_usage_and_reconciliation():
     clock = Clock()
     limiter = clock.limiter()

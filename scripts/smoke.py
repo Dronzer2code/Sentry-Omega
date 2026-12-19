@@ -20,7 +20,7 @@ async def main():
         result = await handle_turn("C-019", run, "What are your store hours?", variant)
         print(result.trace_id, result.requests, result.tokens, result.answer)
     except Exception as exc:
-        raise SystemExit(f"Smoke failed: {type(exc).__name__}") from None
+        raise SystemExit(f"Smoke failed: {type(exc).__name__}: {str(exc)[:600]}") from None
     finally:
         sentry_sdk.flush(10)
 

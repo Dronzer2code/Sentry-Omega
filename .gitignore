@@ -9,3 +9,5 @@ runs/budget.*
 *.egg-info/
 .uv-cache/
 .fastembed_cache/
+.pytest_cache/
+runs/

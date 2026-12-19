@@ -26,6 +26,40 @@ def sentry_cost(release, env, requests):
     return None
 
 
+def _spans():
+    if __package__:
+        from .sentry_api import spans
+    else:
+        from sentry_api import spans
+    return spans
+
+
+def sentry_model(release, env):
+    """Sentry-side cost and model latency for one run.
+
+    Model latency = Groq http.client span duration minus `omega.groq.queue_ms` (free-tier wait, F9).
+    Runs recorded before the wait was split out have no queue_ms: spans over 30 s are treated as
+    queued and excluded, and the result is marked approximate.
+    """
+    try:
+        spans = _spans()
+        base = f"project:leak-agent-backend environment:{env} release:{release}"
+        cost_rows = spans(f"{base} span.op:gen_ai.chat", ["sum(gen_ai.cost.total_tokens)", "count()"], period="14d")
+        cost = float(cost_rows[0]["sum(gen_ai.cost.total_tokens)"] or 0) if cost_rows else None
+        rows = spans(f"{base} span.op:http.client span.description:*groq*",
+                     ["span.duration", "tags[omega.groq.queue_ms,number]"], period="14d", n=100)
+        exact = rows and all(r.get("tags[omega.groq.queue_ms,number]") is not None for r in rows)
+        model = sorted(
+            r["span.duration"] - (r.get("tags[omega.groq.queue_ms,number]") or 0)
+            for r in rows if exact or r["span.duration"] < 30000)
+        if not model:
+            return cost, None, None, exact
+        pick = lambda q: model[ceil(q * len(model)) - 1]
+        return cost, pick(.50), pick(.95), exact
+    except (OSError, KeyError, ValueError, TypeError, ImportError, IndexError):
+        return None, None, None, False
+
+
 def report(paths, offline=False):
     lines = [
         "# Omega Desk load results", "",
@@ -33,7 +67,10 @@ def report(paths, offline=False):
         "runs are excluded from measured comparisons. Metrics use completed turns only.",
         "Latency uses nearest ranks in ms. Hit rate uses cache reads. Misses count "
         "unsupported facts and affected turns. Agreement compares delivered foreign facts "
-        "with the guard. Estimated USD uses Sentry chat costs with full request coverage.", "",
+        "with the guard. Estimated USD uses Sentry chat costs with full request coverage.",
+        "USD/completed turn divides all Sentry chat cost of the run by completed turns (failed "
+        "turns' spend included). Model p50/p95 excludes free-tier queueing (see findings F9); "
+        "'~' marks runs recorded before the wait span existed (spans over 30 s excluded).", "",
     ]
     for path in sorted(paths):
         rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
@@ -71,13 +108,23 @@ def report(paths, offline=False):
         hits = sum(r["cache_hit"] for r in ok)
         rate = f"{hits / reads:.1%} ({hits}/{reads})" if reads else "N/A"
         leaks = [r for r in ok if r["independent_leak"]]
+        run_cost = m50 = m95 = None
+        exact = False
+        if not offline:
+            run_cost, m50, m95, exact = sentry_model(release, env)
+        mark = "" if exact else "~"
+        model_lat = "UNKNOWN" if m50 is None else f"{mark}{m50:.0f} / {mark}{m95:.0f}"
+        per_done = "UNKNOWN" if run_cost is None else f"{run_cost / n:.8f}"
         flags = sum(r["tenant_crossed"] for r in ok)
         misses = [r["provenance_missing"] for r in ok if r["provenance_missing"]]
         agree = sum(r["independent_leak"] == r["tenant_crossed"] for r in ok)
         lines.extend([
-            "| Turns | p50 | p95 | Tokens/turn | Requests/turn | USD/turn | Cache hit rate |",
+            "| Turns | Turn p50 (incl. queue) | Turn p95 (incl. queue) | Tokens/turn | Requests/turn | USD/turn | Cache hit rate |",
             "| ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
             f"| {n} | {p50:.2f} | {p95:.2f} | {tokens} | {requests / n:.2f} | {usd} | {rate} |", "",
+            "| Model p50 / p95 ms | USD/completed turn | Leak rate |",
+            "| ---: | ---: | ---: |",
+            f"| {model_lat} | {per_done} | {len(leaks) / n:.1%} ({len(leaks)}/{n}) |", "",
             "| Independent leaks | tenant.crossed | Provenance misses | Affected turns | Agreement |",
             "| ---: | ---: | ---: | ---: | ---: |",
             f"| {len(leaks)} | {flags} | {sum(misses)} | {len(misses)} | {agree}/{n} |", "",

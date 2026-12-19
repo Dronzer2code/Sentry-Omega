@@ -36,7 +36,7 @@ async def test_leak_and_scoped_control(spans):
             assert second.answer == first.answer and second.tenant_crossed
             assert second.provenance_missing == 2
             assert second.tokens == second.requests == 0
-            assert sorted(ops) == ["cache.get", "omega.provenance", "omega.turn"]
+            assert sorted(ops) == ["cache.get", "gen_ai.invoke_agent", "omega.provenance", "omega.turn"]
             by_op = {s["attributes"]["sentry.op"]: s["attributes"]
                      for s in spans if s["trace_id"] == second.trace_id}
             read = by_op["cache.get"]

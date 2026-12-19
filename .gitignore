@@ -11,3 +11,4 @@ runs/budget.*
 .fastembed_cache/
 .pytest_cache/
 runs/
+.pytest_tmp/

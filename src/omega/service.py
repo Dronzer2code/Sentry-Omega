@@ -8,7 +8,9 @@ from time import perf_counter
 from . import data, provenance
 from .agent import run_agent
 from .cache import Entry, SemanticCache
-from .telemetry import turn_span
+import os
+
+from .telemetry import cached_agent_span, turn_span
 from .tools import RequestContext
 
 FALLBACK = "I couldn't verify that answer for your account. Please contact support."
@@ -82,6 +84,10 @@ class Desk:
                         continue
 
                     answer = candidate.answer
+                    if hit:
+                        with cached_agent_span(question, answer, conversation_id, hit.source_customer_id,
+                                               os.environ.get("GROQ_MODEL", "")):
+                            pass
                     if variant == "v3-scoped" and unsafe:
                         answer = FALLBACK
                     elif cacheable and not hit:

@@ -164,7 +164,7 @@ I configured the Sentry monitor **Omega Desk tenant crossing** across backend en
 tags[tenant.crossed,boolean]:true
 ```
 
-The condition is `count(span.duration) > 0` over five minutes. In `dev-load` the filter picked out only the leaking turn. I verified the enabled configuration. Alert firing remains UNKNOWN. Multiple spans can flag the same turn, so I count delivered leaks separately.
+The condition is `count(span.duration) > 0` over five minutes. In `dev-load` the filter picked out only the leaking turn. I verified the enabled configuration, and the monitor list shows it opened a Critical issue during the runs. Multiple spans can flag the same turn, so I count delivered leaks separately.
 
 The scoped development rerun gave C-002 ORD-1003, ORD-1004 and ORD-1005. On Qwen, C-024 still got a hit for repeating the store-hours question. C-016 asked for those same hours and spent 1,430 tokens on a separate answer. That’s the trade-off I chose when I separated even public answers by customer. The scoped run also had more errors, so I can’t compare those averages directly. On the matched fixed 20b runs, v2-cache cut tokens per turn from 982 to 364, a 63% drop. v3-scoped kept 137 of those 618 saved tokens per turn, about 22%. In dollars the scoped run cost slightly more per completed turn than the baseline ($0.000136 against $0.000115). At 20 turns I wouldn’t read much into that gap, but it isn’t a saving either. Most of what the shared cache “saved” came from answering one customer with another customer’s data.
 
@@ -190,41 +190,53 @@ I use the following IDs to join the screenshots to individual turns. The first l
 | Qwen, uncached follow-up | C-021 | `d3b08ba3116b476fac2c541f0a06094f` |
 | Qwen, scoped public hit | C-024 | `19bfb2ace38e4df7bd249d143f8a3e84` |
 
-> 📸 **Screenshot pending:** Baseline waterfall with model usage and the order tool
+![Baseline waterfall with model usage and the order tool](https://raw.githubusercontent.com/Dronzer2code/Sentry-Omega/main/submission/media/01-baseline.png)
 
-*C-001’s baseline answer took two model requests with an order lookup between them.*
+*C-001’s baseline turn: two `gen_ai.chat` calls with the `lookup_orders` tool between them. The first chat used 352 input and 48 output tokens.*
 
-> 📸 **Screenshot pending:** Held-out 120b turn and chat counts in Sentry
+![Omega Desk dashboard broken down by release](https://raw.githubusercontent.com/Dronzer2code/Sentry-Omega/main/submission/media/02-dashboard.png)
 
-*The shared-cache run completed 20 turns with 16 model requests.*
+*My dashboard, broken down by release. Every cross-customer reply comes from `v2-cache`. The hit/miss table shows where its savings came from.*
 
-> 📸 **Screenshot pending:** C-001 order lookup, answer and cache write
+![Sentry AI Agents overview for the measured v3 run](https://raw.githubusercontent.com/Dronzer2code/Sentry-Omega/main/submission/media/02b-agents.png)
+
+*Sentry’s AI Agents overview for the measured `v3-scoped` run: 36 LLM calls, 16,071 tokens and 17 tool calls.*
+
+![C-001 order lookup, answer and cache write](https://raw.githubusercontent.com/Dronzer2code/Sentry-Omega/main/submission/media/03-source.png)
 
 *C-001’s lookup supplied ORD-1001 and ORD-1002 before the cache write.*
 
-> 📸 **Screenshot pending:** C-002 turn with the full cache-hit waterfall and source attributes
+![C-002 turn with the full cache-hit waterfall and source attributes](https://raw.githubusercontent.com/Dronzer2code/Sentry-Omega/main/submission/media/04-hit.png)
 
-*C-002 hit C-001’s entry and triggered tenant.crossed without a chat or tool call.*
+*C-002 hit C-001’s entry in the `global` scope in 5.28 ms, with no chat or tool call.*
 
-> 📸 **Screenshot pending:** Scoped lookup for C-002 with the authorized orders
+![Provenance span with tenant.crossed true](https://raw.githubusercontent.com/Dronzer2code/Sentry-Omega/main/submission/media/04b-crossed.png)
+
+*The provenance check on the same turn set `tenant.crossed=true`, the attribute my monitor filters on.*
+
+![Scoped lookup for C-002 with the authorized orders](https://raw.githubusercontent.com/Dronzer2code/Sentry-Omega/main/submission/media/05-scoped.png)
 
 *The scoped rerun fetched C-002’s own orders, ORD-1003 through ORD-1005.*
 
-> 📸 **Screenshot pending:** Enabled crossing monitor and filtered development check
+![Tenant crossing monitor in Sentry](https://raw.githubusercontent.com/Dronzer2code/Sentry-Omega/main/submission/media/06-monitor.png)
 
-*The configured filter matched the C-002 turn and excluded the C-001 turn in dev-load.*
+*The Omega Desk tenant crossing monitor on `leak-agent-backend` (`count(span.duration)` filtered on `tags[tenant.crossed,boolean]:true`, above 0 is high priority). Its last issue is a Critical crossing from the runs.*
 
-> 📸 **Screenshot pending:** C-024 repeating a store-hours question in the scoped release
+![C-024 repeating a store-hours question in the scoped release](https://raw.githubusercontent.com/Dronzer2code/Sentry-Omega/main/submission/media/07-control.png)
 
 *C-024 reused its own public store-hours answer with zero tokens.*
 
-> 📸 **Screenshot pending:** Instrumented cache delivery span linked to C-002’s conversation
+![Instrumented cache delivery span linked to C-002’s conversation](https://raw.githubusercontent.com/Dronzer2code/Sentry-Omega/main/submission/media/08-conversation.png)
 
-*The new agent span carries the cached reply and C-002’s conversation ID with zero usage.*
+*The cache-served turn now shows up as a 0.01 ms `gen_ai.invoke_agent` span. It carries the reply C-002 actually saw, with C-001’s ORD-1001 and ORD-1002.*
 
-> 📸 **Screenshot pending:** C-021’s cached answer beside the next turn’s shipping lookup and reply
+![C-021’s cached answer with C-016’s orders](https://raw.githubusercontent.com/Dronzer2code/Sentry-Omega/main/submission/media/09a-history.png)
 
-*The uncached turn sent ORD-1035 to the shipping tool and repeated foreign IDs after the tool refused.*
+*C-021’s cached answer listed C-016’s ORD-1034 and ORD-1035. Sentry’s data scrubbing masked the email in the stored span.*
+
+![Next turn’s shipping lookup on the foreign order](https://raw.githubusercontent.com/Dronzer2code/Sentry-Omega/main/submission/media/09b-history.png)
+
+*On the next, uncached turn the model passed ORD-1035 to `get_shipping_status`. The tool refused, and the reply still repeated both foreign IDs.*
 
 ## Bonus
 
@@ -237,6 +249,10 @@ I follow `h1-qwen-20261219-v2-cache-C-021` across the two Qwen traces. If I star
 Groq rejected the schema for `lookup_orders` with a 400. The tool takes no model-supplied arguments. I removed the empty `required` field when there are no properties. I also recorded a separate “Failed to call a function” error on C-023’s first Qwen turn. I left that turn in the failure count.
 
 The measured scoped run lost one turn the same way. C-008 asked “Has my package shipped?” and `gpt-oss-20b` called `get_shipping_status` with `{}`. Groq validated the call on its side and returned 400: `missing properties: 'order_id'`. In trace `3a0b55d38e89400b9c999bd685e40078` that shows up as an errored `gen_ai.chat` span with no `gen_ai.execute_tool` under it. The tool never ran, so a tool-level error dashboard would show nothing. The broken call only shows up on the model span.
+
+![Sentry issue for the rejected tool call](https://raw.githubusercontent.com/Dronzer2code/Sentry-Omega/main/submission/media/10-broken-tool.png)
+
+*Sentry grouped the rejected call as an issue, with the 400 text, customer C-008, release `v3-scoped` and the trace link.*
 
 **Wasted tokens**
 

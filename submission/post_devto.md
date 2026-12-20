@@ -26,9 +26,9 @@ So I built `omega-desk@v2-cache` with a deliberately shared pool of answers. A l
 
 > 🎬 **Demo video pending:** YouTube embed goes here.
 
-> 📸 **Screenshot pending:** Two local chats showing the order mix-up and the scoped rerun
+![Two local chats showing the order mix-up and the scoped rerun](https://raw.githubusercontent.com/Dronzer2code/Sentry-Omega/main/submission/media/demo-chats.png)
 
-*In the shared cache demo C-002 sees C-001’s order IDs. After the switch to the scoped cache, the two chats show different orders.*
+*Top, `v2-cache`: after C-001’s real agent run, C-002 gets C-001’s ORD-1002 from the cache in 6 ms with 0 tokens. Bottom, `v3-scoped`: both customers get a real agent run and only their own orders.*
 
 Watch the word “my.” On the left, C-001 asks “Where is my order?” On the right, C-002 asks “where's my order?” I wait for the first answer to finish so there’s a populated cache to search. Compare the order numbers in the two windows.
 

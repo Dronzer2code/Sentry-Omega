@@ -1,6 +1,6 @@
 ---
 title: "7 ms, 0 tokens. Sentry showed me I’d sent the right orders to the wrong customer."
-published: false
+published: true
 description: "A semantic cache made my support agent 46% cheaper, and it leaked one customer's orders to another on 15% of turns. Here's how Sentry Agent Tracing found it."
 tags: sentrychallenge, devchallenge, ai, python
 ---
@@ -23,8 +23,6 @@ I could see a good reason to cache replies. C-005 asked “What is your return p
 So I built `omega-desk@v2-cache` with a deliberately shared pool of answers. A local FastEmbed model turns the question into a vector. I reuse the closest match if its cosine similarity is at least 0.90. Asking about my own orders twice would hide the mistake. I needed someone else to ask next.
 
 ## Demo
-
-> 🎬 **Demo video pending:** YouTube embed goes here.
 
 ![Two local chats showing the order mix-up and the scoped rerun](https://raw.githubusercontent.com/Dronzer2code/Sentry-Omega/main/submission/media/demo-chats.png)
 

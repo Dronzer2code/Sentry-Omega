@@ -72,7 +72,7 @@ CAPTIONS: Burned-in captions, bottom center, 2 lines max, white text on 60% blac
 | 6 | 0:46–0:54 | R6 (dashboard), plus R5 for 2 s | Pan across the dashboard. Animated stat cards rise over it: **−46% cost** (green, counts up) next to **15% of replies leaked** (red, counts up). Quick 2 s cut to R5 Conversations with the 0-token message boxed. | **Looked 46% cheaper.** / **Leaked on 15% of turns.** | "On a cost dashboard, version two looked 46% cheaper. Broken down by release, it leaked on fifteen percent of turns." | Two counter tick-ups |
 | 7 | 0:54–1:06 | R8 code card → R2 (v3 chat) | An animated code card types the namespace line, with the customer id highlighted in green. Whip-pan to R2. Ben's answer now shows **agent run** and his own orders, and a green box draws on. Three green check pills stack in: "cache per customer", "only public answers cached", "every order checked against tool evidence". | **v3: scoped cache** | "Version three keeps the customer id outside the embedding, caches only public answers, and checks every order id in a reply against that customer's own tool results." | Ding on the green box |
 | 8 | 1:06–1:14 | R7 monitor, then an animated results table | Monitor rule slides in with the query boxed. It cuts to a clean animated 3-column table that builds row by row: **Leaks 0 / 3 / 0**, **Tokens/turn 982 / 364 / 846**. The v2 column tints red, v3 green. Optional 1.5 s flash of R9 with the label "broken tool call: caught too". | **0 leaks.** **22% of the savings kept.** | "Zero leaks, and a Sentry monitor fires if a reply ever crosses customers again. The honest price: I kept only twenty-two percent of the savings." | Ding |
-| 9 | 1:14–1:20 | Gradient end card | Logo-style title. GitHub link and DEV handle slide up. Small "#sentrychallenge" chip. | **Cache the answer, not the customer.** · github.com/Dronzer2code/Sentry-Omega · dev.to/dronzer2code | "Cache the answer — not the customer." | Music resolves |
+| 9 | 1:14–1:20 | Gradient end card | Logo-style title. GitHub link and DEV handle slide up. Small "#sentrychallenge" chip. | **Cache the answer, not the customer.** · github.com/Dronzer2code/Sentry-Omega · dev.to/c0demafia | "Cache the answer — not the customer." | Music resolves |
 
 **Total VO is about 190 words, roughly 76 s at a relaxed pace.** If it runs long, cut the last sentence of scene 5 first.
 
@@ -151,7 +151,7 @@ scenes:
     voiceover: "Zero leaks, and a Sentry monitor fires if a reply ever crosses customers again. The honest price: I kept only twenty-two percent of the savings."
   - id: 9
     duration: 6
-    visual: "Gradient end card. 'Cache the answer, not the customer.' Below: github.com/Dronzer2code/Sentry-Omega · dev.to/dronzer2code · chip '#sentrychallenge'."
+    visual: "Gradient end card. 'Cache the answer, not the customer.' Below: github.com/Dronzer2code/Sentry-Omega · dev.to/c0demafia · chip '#sentrychallenge'."
     voiceover: "Cache the answer — not the customer."
 ```
 

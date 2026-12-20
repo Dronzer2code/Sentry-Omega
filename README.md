@@ -128,6 +128,6 @@ web/          Local chat page
 docs/         Design and experiment protocol
 ```
 
-**AI disclosure** — Built with Claude Code and OpenAI Codex under my direction (dronzer2code, solo author).
+**AI disclosure** — Built with Claude Code and OpenAI Codex under my direction (solo author).
 
 **License** — [MIT](LICENSE), copyright 2026 Dronzer2code.

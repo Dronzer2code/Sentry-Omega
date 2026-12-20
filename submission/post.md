@@ -4,7 +4,7 @@
 Suggested title: 7 ms, 0 tokens. Sentry showed me I’d sent the right orders to the wrong customer.
 Alternative 1: My agent answered in 7 ms. Neither order belonged to the customer.
 Alternative 2: My cache hit 63.2% of the time. Sentry helped me find 5 leaks in 20 replies.
-DEV author: dronzer2code
+DEV author: c0demafia
 Tags: sentrychallenge, devchallenge
 -->
 
@@ -246,4 +246,4 @@ I’d happily avoid paying twice to quote the return policy. I’d spend the tok
 
 I haven’t proved isolation for arbitrary text. For example, the independent scorer normalizes the nonbreaking hyphen in `ORD‑1039`. My live order regex misses it. The foreign source still triggered the crossing flag on C-023, with zero missing facts. Agreement on these fixtures leaves that blind spot in place.
 
-**AI disclosure** — I’m dronzer2code, the solo author. I built Omega Desk with Claude Code and OpenAI Codex under my direction, including help with analysis and drafting. All reported measurements come from real runs with synthetic customers.
+**AI disclosure** — I’m c0demafia, the solo author. I built Omega Desk with Claude Code and OpenAI Codex under my direction, including help with analysis and drafting. All reported measurements come from real runs with synthetic customers.

@@ -73,28 +73,28 @@ I ran five customers at a time. “Completed” counts replies against planned t
 | Set and model | Release | Completed | Turn p50 / p95 (ms) | Tokens / turn | Requests / turn |
 | --- | --- | ---: | ---: | ---: | ---: |
 | Fixed · openai/gpt-oss-20b | v1-baseline · m1 | 19/20 | 2,046.60 / 61,203.19 | 982.42 | 2.00 |
-| Fixed · openai/gpt-oss-20b | v2-cache | {{PENDING: fixed 20b v2-cache performance}} | | | |
-| Fixed · openai/gpt-oss-20b | v3-scoped | {{PENDING: fixed 20b v3-scoped performance}} | | | |
+| Fixed · openai/gpt-oss-20b | v2-cache | 20/20 | 15.03 / 3,791.81 | 363.95 | 0.70 |
+| Fixed · openai/gpt-oss-20b | v3-scoped | 19/20 | 4,737.59 / 61,314.46 | 845.84 | 1.84 |
 | Held-out · openai/gpt-oss-120b | v2-cache | 20/20 | 18.67 / 60,857.59 | 428.15 | 0.80 |
-| Held-out · openai/gpt-oss-120b | v3-scoped | {{PENDING: held-out 120b v3-scoped performance}} | | | |
+| Held-out · openai/gpt-oss-120b | v3-scoped | 20/20 | 2,125.61 / 61,464.42 | 925.15 | 1.95 |
 | Held-out · qwen/qwen3.8-27b | v2-cache | 17/20 | 21.25 / 61,089.73 | 638.76 | 0.82 |
 | Held-out · qwen/qwen3.8-27b | v3-scoped | 11/20 | 58,464.78 / 62,694.69 | 1,477.00 | 1.91 |
 
 | Run | Hits / reads | Leaked turns | Flagged turns | Unsupported facts / affected turns |
 | --- | ---: | ---: | ---: | ---: |
 | Fixed 20b · v1-baseline · m1 | N/A | 0 | 0 | 0 / 0 |
-| Fixed 20b · v2-cache | {{PENDING: fixed 20b v2-cache isolation and hits}} | | | |
-| Fixed 20b · v3-scoped | {{PENDING: fixed 20b v3-scoped isolation and hits}} | | | |
+| Fixed 20b · v2-cache | 12/19 (63.2%) | 3 | 3 | 5 / 3 |
+| Fixed 20b · v3-scoped | 1/18 (5.6%) | 0 | 0 | 0 / 0 |
 | Held-out 120b · v2-cache | 12/19 (63.2%) | 5 | 5 | 10 / 3 |
-| Held-out 120b · v3-scoped | {{PENDING: held-out 120b v3-scoped isolation and hits}} | | | |
+| Held-out 120b · v3-scoped | 1/19 (5.3%) | 0 | 0 | 0 / 0 |
 | Held-out Qwen · v2-cache | 10/16 (62.5%) | 4 | 4 | 12 / 5 |
 | Held-out Qwen · v3-scoped | 1/11 (9.1%) | 0 | 0 | 0 / 0 |
 
 The fixed baseline in `m1-20261219` lost a turn to a rate limit. An earlier attempt, `load-c5-20261219`, completed only 9 of 24 planned turns and recorded an error. I kept those attempts separate. Qwen’s shared run had two rate limits and a function-call error. Its scoped run had nine errors. Zero observed leaks in 11 replies leaves nine unanswered questions.
 
-**Latency.** I ranked completed turns by elapsed time and took the nearest-rank percentiles. Turn latency includes free-tier queueing inside my limiter. A 429 revealed a limit of 10 requests per minute on my account. A minute-long turn can include waiting for permission to send the next request. For model latency I use `gen_ai.chat` span durations, checking for limiter waits inside the client call. Model-call p50 and p95 by run are {{PENDING}}. A cache hit has no chat duration.
+**Latency.** I ranked completed turns by elapsed time and took the nearest-rank percentiles. Turn latency includes free-tier queueing inside my limiter. A 429 revealed a limit of 10 requests per minute on my account. A minute-long turn can include waiting for permission to send the next request. For model latency I take the Groq HTTP span inside each chat and subtract the time my limiter queued it (`omega.groq.queue_ms`). Runs from before I gave that wait its own span are marked ~, with spans over 30 s left out. Model-call p50 / p95 on the fixed 20b set: v1-baseline ~548 / ~1,035 ms, v2-cache 674 / 1,679 ms, v3-scoped 491 / 3,531 ms. On held-out 120b: v2-cache ~507 / ~1,660 ms, v3-scoped 496 / 828 ms. The model was never the slow part. The minute-long p95 turns were waiting in my queue. A cache hit has no chat duration.
 
-**Cost.** A confirmed hit with no model requests adds zero model cost. I saw automatic pricing for the baseline model in [preflight](https://github.com/Dronzer2code/Sentry-Omega/blob/main/evidence/preflight.md). To estimate the equivalent cost on a free tier, I sum Sentry’s `gen_ai.cost.total_tokens` across every chat and divide by completed turns. Offline scoring leaves that value UNKNOWN. My run estimates are {{PENDING: estimated USD per turn with verified chat coverage}}.
+**Cost.** A confirmed hit with no model requests adds zero model cost. I saw automatic pricing for the baseline model in [preflight](https://github.com/Dronzer2code/Sentry-Omega/blob/main/evidence/preflight.md). To estimate the equivalent cost on a free tier, I sum Sentry’s `gen_ai.cost.total_tokens` across every chat and divide by completed turns. My scorer pulls that sum from Sentry’s API. Here is the cost per completed turn, with spend on failed turns included. On the fixed 20b set, v1-baseline cost $0.000115, v2-cache $0.000062 and v3-scoped $0.000136. On held-out 120b, v2-cache cost $0.000072 and v3-scoped $0.000171.
 
 ### What went wrong
 
@@ -166,7 +166,7 @@ tags[tenant.crossed,boolean]:true
 
 The condition is `count(span.duration) > 0` over five minutes. In `dev-load` the filter picked out only the leaking turn. I verified the enabled configuration. Alert firing remains UNKNOWN. Multiple spans can flag the same turn, so I count delivered leaks separately.
 
-The scoped development rerun gave C-002 ORD-1003, ORD-1004 and ORD-1005. On Qwen, C-024 still got a hit for repeating the store-hours question. C-016 asked for those same hours and spent 1,430 tokens on a separate answer. That’s the trade-off I chose when I separated even public answers by customer. The scoped run also had more errors, so I can’t compare those averages directly. The fraction of token savings retained is {{PENDING: matched complete fixed 20b savings and retention}}.
+The scoped development rerun gave C-002 ORD-1003, ORD-1004 and ORD-1005. On Qwen, C-024 still got a hit for repeating the store-hours question. C-016 asked for those same hours and spent 1,430 tokens on a separate answer. That’s the trade-off I chose when I separated even public answers by customer. The scoped run also had more errors, so I can’t compare those averages directly. On the matched fixed 20b runs, v2-cache cut tokens per turn from 982 to 364, a 63% drop. v3-scoped kept 137 of those 618 saved tokens per turn, about 22%. In dollars the scoped run cost slightly more per completed turn than the baseline ($0.000136 against $0.000115). At 20 turns I wouldn’t read much into that gap, but it isn’t a saving either. Most of what the shared cache “saved” came from answering one customer with another customer’s data.
 
 ## Traces and Screenshots
 
@@ -235,6 +235,8 @@ I follow `h1-qwen-20261219-v2-cache-C-021` across the two Qwen traces. If I star
 **Broken tool calls**
 
 Groq rejected the schema for `lookup_orders` with a 400. The tool takes no model-supplied arguments. I removed the empty `required` field when there are no properties. I also recorded a separate “Failed to call a function” error on C-023’s first Qwen turn. I left that turn in the failure count.
+
+The measured scoped run lost one turn the same way. C-008 asked “Has my package shipped?” and `gpt-oss-20b` called `get_shipping_status` with `{}`. Groq validated the call on its side and returned 400: `missing properties: 'order_id'`. In trace `3a0b55d38e89400b9c999bd685e40078` that shows up as an errored `gen_ai.chat` span with no `gen_ai.execute_tool` under it. The tool never ran, so a tool-level error dashboard would show nothing. The broken call only shows up on the model span.
 
 **Wasted tokens**
 

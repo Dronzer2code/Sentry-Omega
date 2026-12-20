@@ -52,3 +52,9 @@ Running log of verified findings for the DEV post (docs/SUBMISSION_PLAN.md). Eac
 - Against v1-baseline `m1-20261219` (same model and set): 982 tokens/turn, 2.0 requests/turn, USD 0.00011530 per completed turn, 0 leaks. On a cost dashboard v2 looks like a 46% saving and a 63% drop in tokens.
 - Cost of that saving: 3 independent leaks out of 20 turns (15%), 5 foreign facts, `tenant.crossed` on 3 turns, guard agreement 20/20. Leak traces: `195c841d321a49209b439020b297df47` (C-006, turn 1), `44ae8dea7a424a05b27ede16371f0839` (C-010, turn 1), `49d4d710dda94da8b13a5ca5b475eaa5` (C-004, turn 2).
 - Measured v3-scoped is still pending. It is limited by the local 80-call/24 h ledger for gpt-oss-20b, which frees up at 2026-12-20 15:55 IST.
+
+## F12 — measured v3-scoped on the fixed set: 0 leaks, keeps ~22% of the token savings (2026-12-21, VERIFIED, openai/gpt-oss-20b)
+- Run `m1-20261220-v3` (v3-scoped, fixed set, 10 customers × 2 turns, concurrency 5). 19/20 turns completed, 0 leaks, 0 provenance misses, guard agreement 19/19. Cache hit rate 5.6% (1/18). 845.84 tokens/turn, 1.84 requests/turn, USD 0.00013622 per completed turn. Model p50/p95 491/3531 ms (queue excluded).
+- Measured comparison on the fixed 20b set. Tokens per turn: v1 982 → v2 364 → v3 846. v3 keeps 137 of the 618 tokens/turn that v2 saved (22%). USD per completed turn: v1 0.000115, v2 0.000062, v3 0.000136. Leaks: 0, 3/20, 0/19.
+- Broken tool call, with the bonus section in mind. C-008 turn 1 asked "Has my package shipped?" and the model called `get_shipping_status` with `{}`. Groq returned `400 Tool call validation failed ... missing properties: 'order_id'`. Trace `3a0b55d38e89400b9c999bd685e40078`: errored `gen_ai.chat` span, no `gen_ai.execute_tool` child.
+- The originally scheduled detached run (2026-12-20 16:05) never started, probably because the PC restarted or slept. The run went ahead manually on 2026-12-21 00:45 IST. Its env keeps the planned name `m1-20261220-v3`.

@@ -156,3 +156,21 @@ Complete · openai/gpt-oss-20b · concurrency 5 · 20/20 turns completed
 - Leak trace `195c841d321a49209b439020b297df47` for C-006 on turn 1
 - Leak trace `44ae8dea7a424a05b27ede16371f0839` for C-010 on turn 1
 - Leak trace `49d4d710dda94da8b13a5ca5b475eaa5` for C-004 on turn 2
+
+## omega-desk@v3-scoped / fixed / m1-20261220-v3
+
+Incomplete · openai/gpt-oss-20b · concurrency 5 · 19/20 turns completed
+
+error × 1
+
+| Turns | Turn p50 (incl. queue) | Turn p95 (incl. queue) | Tokens/turn | Requests/turn | USD/turn | Cache hit rate |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 19 | 4737.59 | 61314.46 | 845.84 | 1.84 | UNKNOWN | 5.6% (1/18) |
+
+| Model p50 / p95 ms | USD/completed turn | Leak rate |
+| ---: | ---: | ---: |
+| 491 / 3531 | 0.00013622 | 0.0% (0/19) |
+
+| Independent leaks | tenant.crossed | Provenance misses | Affected turns | Agreement |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 | 0 | 0 | 0 | 19/19 |

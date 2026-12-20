@@ -1,6 +1,6 @@
 # Omega Desk
 
-Omega Desk is a synthetic customer support agent traced with Sentry Agent Tracing. To save tokens on repeated questions, we added a semantic cache. When C-002 asked “where's my order?”, the cache returned C-001’s orders in about 7 ms with zero model tokens. The fix separates customers before searching the cache, limits reuse to public answers and checks each reply against authorized tool results. See the [paired traces and findings](evidence/findings.md). DEV post link — UNRESOLVED (`<DEV post URL>`).
+Omega Desk is a synthetic customer support agent traced with Sentry Agent Tracing. To save tokens on repeated questions, I added a semantic cache. When C-002 asked “where's my order?”, the cache returned C-001’s orders in about 7 ms with zero model tokens. The fix separates customers before searching the cache, limits reuse to public answers and checks each reply against authorized tool results. See the [paired traces and findings](evidence/findings.md). DEV post link — UNRESOLVED (`<DEV post URL>`).
 
 ## Three releases
 
@@ -95,7 +95,7 @@ Open [localhost:8000](http://localhost:8000/). Chat defaults to `v1-baseline`. S
 
 ## Groq free tier
 
-On the test account we measured **10 requests/minute, 8,000 tokens/minute and 100 requests/day per model**. The [limiter](src/omega/limiter.py) reserves each request, including tool follow-ups, in `runs/budget.json`. It checks rolling minute totals, reconciles estimated tokens with actual usage, respects remaining balances and `Retry-After`, and caps each model at 80 requests per rolling 24 hours. A hit uses no requests. The dry run estimates demand without checking the live balance.
+On my free-tier account I measured **10 requests/minute, 8,000 tokens/minute and 100 requests/day per model**. The [limiter](src/omega/limiter.py) reserves each request, including tool follow-ups, in `runs/budget.json`. It checks rolling minute totals, reconciles estimated tokens with actual usage, respects remaining balances and `Retry-After`, and caps each model at 80 requests per rolling 24 hours. A hit uses no requests. The dry run estimates demand without checking the live balance.
 
 ## Find a leak in Sentry
 
@@ -128,6 +128,6 @@ web/          Local chat page
 docs/         Design and experiment protocol
 ```
 
-**AI disclosure** — Built with Claude Code and OpenAI Codex under the author's direction.
+**AI disclosure** — Built with Claude Code and OpenAI Codex under my direction (dronzer2code, solo author).
 
 **License** — [MIT](LICENSE), copyright 2026 Dronzer2code.

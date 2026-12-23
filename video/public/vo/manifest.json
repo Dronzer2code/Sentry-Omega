@@ -1,0 +1,110 @@
+[
+  {
+    "id": "l01",
+    "text": "Every answer we send goes to someone.",
+    "file": "vo/l01.mp3",
+    "seconds": 1.907
+  },
+  {
+    "id": "l02",
+    "text": "Orders. Addresses. Payments. Promises.",
+    "file": "vo/l02.mp3",
+    "seconds": 4.049
+  },
+  {
+    "id": "l03",
+    "text": "And sometimes, it goes to the wrong someone.",
+    "file": "vo/l03.mp3",
+    "seconds": 2.351
+  },
+  {
+    "id": "l04",
+    "text": "A chatbot once showed people other users' chat titles.",
+    "file": "vo/l04.mp3",
+    "seconds": 3.056
+  },
+  {
+    "id": "l05",
+    "text": "This year, two AI frameworks shipped caches that crossed customers.",
+    "file": "vo/l05.mp3",
+    "seconds": 4.127
+  },
+  {
+    "id": "l06",
+    "text": "So I built a support agent, and gave it a cache to save tokens.",
+    "file": "vo/l06.mp3",
+    "seconds": 3.527
+  },
+  {
+    "id": "l07",
+    "text": "Ada asked where her order was.",
+    "file": "vo/l07.mp3",
+    "seconds": 1.724
+  },
+  {
+    "id": "l08",
+    "text": "Ben asked almost the same thing.",
+    "file": "vo/l08.mp3",
+    "seconds": 1.698
+  },
+  {
+    "id": "l09",
+    "text": "Milliseconds. Zero tokens. Ada's orders.",
+    "file": "vo/l09.mp3",
+    "seconds": 3.65
+  },
+  {
+    "id": "l10",
+    "text": "No model call. No tool call. No error. Nothing to alert on.",
+    "file": "vo/l10.mp3",
+    "seconds": 4.833
+  },
+  {
+    "id": "l11",
+    "text": "Until I traced it.",
+    "file": "vo/l11.mp3",
+    "seconds": 1.019
+  },
+  {
+    "id": "l12",
+    "text": "Sentry saw the answer come from another customer.",
+    "file": "vo/l12.mp3",
+    "seconds": 2.456
+  },
+  {
+    "id": "l13",
+    "text": "It flagged the crossing.",
+    "file": "vo/l13.mp3",
+    "seconds": 1.176
+  },
+  {
+    "id": "l14",
+    "text": "And a monitor fired.",
+    "file": "vo/l14.mp3",
+    "seconds": 1.202
+  },
+  {
+    "id": "l15",
+    "text": "The fix gives every customer their own cache.",
+    "file": "vo/l15.mp3",
+    "seconds": 2.586
+  },
+  {
+    "id": "l16",
+    "text": "Zero leaks. The honest price? I kept a fifth of the savings.",
+    "file": "vo/l16.mp3",
+    "seconds": 4.519
+  },
+  {
+    "id": "l17",
+    "text": "The rest came from reusing other customers' answers.",
+    "file": "vo/l17.mp3",
+    "seconds": 2.71
+  },
+  {
+    "id": "l18",
+    "text": "Cache the answer. Not the customer.",
+    "file": "vo/l18.mp3",
+    "seconds": 2.325
+  }
+]

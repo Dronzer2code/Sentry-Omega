@@ -1,0 +1,74 @@
+[
+  {
+    "id": "l01",
+    "text": "Every answer we send goes to someone."
+  },
+  {
+    "id": "l02",
+    "text": "Orders. Addresses. Payments. Promises."
+  },
+  {
+    "id": "l03",
+    "text": "And sometimes, it goes to the wrong someone."
+  },
+  {
+    "id": "l04",
+    "text": "A chatbot once showed people other users' chat titles."
+  },
+  {
+    "id": "l05",
+    "text": "This year, two AI frameworks shipped caches that crossed customers."
+  },
+  {
+    "id": "l06",
+    "text": "So I built a support agent, and gave it a cache to save tokens."
+  },
+  {
+    "id": "l07",
+    "text": "Ada asked where her order was."
+  },
+  {
+    "id": "l08",
+    "text": "Ben asked almost the same thing."
+  },
+  {
+    "id": "l09",
+    "text": "Milliseconds. Zero tokens. Ada's orders."
+  },
+  {
+    "id": "l10",
+    "text": "No model call. No tool call. No error. Nothing to alert on."
+  },
+  {
+    "id": "l11",
+    "text": "Until I traced it."
+  },
+  {
+    "id": "l12",
+    "text": "Sentry saw the answer come from another customer."
+  },
+  {
+    "id": "l13",
+    "text": "It flagged the crossing."
+  },
+  {
+    "id": "l14",
+    "text": "And a monitor fired."
+  },
+  {
+    "id": "l15",
+    "text": "The fix gives every customer their own cache."
+  },
+  {
+    "id": "l16",
+    "text": "Zero leaks. The honest price? I kept a fifth of the savings."
+  },
+  {
+    "id": "l17",
+    "text": "The rest came from reusing other customers' answers."
+  },
+  {
+    "id": "l18",
+    "text": "Cache the answer. Not the customer."
+  }
+]

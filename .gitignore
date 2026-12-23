@@ -13,3 +13,14 @@ runs/*
 !runs/raw/
 runs/raw/*.sqlite
 .pytest_tmp/
+
+# reference video, not ours to publish
+*.mp4
+!submission/media/*.mp4
+video/node_modules/
+video/out/
+video/public/stock/
+video/public/music/
+video/public/clips/
+video/public/img/
+video/public/sfx/

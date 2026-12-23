@@ -6,12 +6,6 @@
     "seconds": 1.907
   },
   {
-    "id": "l02",
-    "text": "Orders. Addresses. Payments. Promises.",
-    "file": "vo/l02.mp3",
-    "seconds": 4.049
-  },
-  {
     "id": "l03",
     "text": "And sometimes, it goes to the wrong someone.",
     "file": "vo/l03.mp3",
@@ -106,5 +100,59 @@
     "text": "Cache the answer. Not the customer.",
     "file": "vo/l18.mp3",
     "seconds": 2.325
+  },
+  {
+    "id": "l01b",
+    "text": "It can't be unsent.",
+    "file": "vo/l01b.mp3",
+    "seconds": 1.03
+  },
+  {
+    "id": "w1",
+    "text": "Orders.",
+    "file": "vo/w1.mp3",
+    "seconds": 0.48
+  },
+  {
+    "id": "w2",
+    "text": "Addresses.",
+    "file": "vo/w2.mp3",
+    "seconds": 0.67
+  },
+  {
+    "id": "w3",
+    "text": "Payments.",
+    "file": "vo/w3.mp3",
+    "seconds": 0.51
+  },
+  {
+    "id": "w4",
+    "text": "Promises.",
+    "file": "vo/w4.mp3",
+    "seconds": 0.66
+  },
+  {
+    "id": "w5",
+    "text": "Support.",
+    "file": "vo/w5.mp3",
+    "seconds": 0.47
+  },
+  {
+    "id": "w6",
+    "text": "Answers.",
+    "file": "vo/w6.mp3",
+    "seconds": 0.55
+  },
+  {
+    "id": "w7",
+    "text": "Data.",
+    "file": "vo/w7.mp3",
+    "seconds": 0.35
+  },
+  {
+    "id": "l05b",
+    "text": "It keeps happening.",
+    "file": "vo/l05b.mp3",
+    "seconds": 0.81
   }
 ]

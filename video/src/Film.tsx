@@ -2,7 +2,9 @@ import React from "react";
 import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { theme, s, T, VO, TOTAL } from "./theme";
 import manifest from "../public/vo/manifest.json";
-import { Build, Chats, ColdOpen, End, Incidents, Montage, Results, Showcase, TraceScene, Until, Wrong } from "./Scenes";
+import { ColdOpen, Montage } from "./Scenes";
+import { Build, Chats, Incidents, Wrong } from "./ScenesA";
+import { End, Results, Showcase, TraceScene, Until } from "./ScenesB";
 
 const vo = (manifest as { id: string; text: string; file: string; seconds: number }[]).map((m) => ({ ...m, at: VO[m.id] }));
 
@@ -29,7 +31,7 @@ const Music: React.FC = () => {
 const Captions: React.FC = () => {
   const frame = useCurrentFrame();
   const t = frame / 30;
-  const cur = vo.find((v) => t >= v.at && t < v.at + v.seconds + 0.3);
+  const cur = vo.find((v) => !v.id.startsWith("w") && t >= v.at && t < v.at + v.seconds + 0.3);
   if (!cur) return null;
   const local = (t - cur.at) * 30;
   const o = interpolate(local, [0, 5], [0, 1], { extrapolateRight: "clamp" });

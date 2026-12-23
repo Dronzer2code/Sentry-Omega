@@ -24,6 +24,8 @@ So I built `omega-desk@v2-cache` with a deliberately shared pool of answers. A l
 
 ## Demo
 
+{% youtube tIh0o3zhBT4 %}
+
 ![Two local chats showing the order mix-up and the scoped rerun](https://raw.githubusercontent.com/Dronzer2code/Sentry-Omega/main/submission/media/demo-chats.png)
 
 *Top, `v2-cache`: after C-001’s real agent run, C-002 gets C-001’s ORD-1002 from the cache in 6 ms with 0 tokens. Bottom, `v3-scoped`: both customers get a real agent run and only their own orders.*

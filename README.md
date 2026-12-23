@@ -1,6 +1,6 @@
 # Omega Desk
 
-Omega Desk is a synthetic customer support agent traced with Sentry Agent Tracing. To save tokens on repeated questions, I added a semantic cache. When C-002 asked “where's my order?”, the cache returned C-001’s orders in about 7 ms with zero model tokens. The fix separates customers before searching the cache, limits reuse to public answers and checks each reply against authorized tool results. See the [paired traces and findings](evidence/findings.md). [Read the DEV post](https://dev.to/c0demafia/7-ms-0-tokens-sentry-showed-me-id-sent-the-right-orders-to-the-wrong-customer-33lk).
+Omega Desk is a synthetic customer support agent traced with Sentry Agent Tracing. To save tokens on repeated questions, I added a semantic cache. When C-002 asked “where's my order?”, the cache returned C-001’s orders in about 7 ms with zero model tokens. The fix separates customers before searching the cache, limits reuse to public answers and checks each reply against authorized tool results. See the [paired traces and findings](evidence/findings.md). [Watch the demo video](https://youtu.be/tIh0o3zhBT4) · [Read the DEV post](https://dev.to/c0demafia/7-ms-0-tokens-sentry-showed-me-id-sent-the-right-orders-to-the-wrong-customer-33lk).
 
 ## Three releases
 

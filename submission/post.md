@@ -24,7 +24,7 @@ So I built `omega-desk@v2-cache` with a deliberately shared pool of answers. A l
 
 ## Demo
 
-{{PENDING: public narrated demo URL}}
+{% youtube tIh0o3zhBT4 %}
 
 ![Two local chats showing the order mix-up and the scoped rerun](https://raw.githubusercontent.com/Dronzer2code/Sentry-Omega/main/submission/media/demo-chats.png)
 

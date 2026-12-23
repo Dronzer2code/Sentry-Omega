@@ -3,7 +3,7 @@
 {% youtube tIh0o3zhBT4 %}
 
 <!--
-Suggested title: 7 ms, 0 tokens. Sentry showed me I’d sent the right orders to the wrong customer.
+Suggested title: 7 ms, 0 Tokens, Wrong Customer: How Sentry Caught My AI Agent Leaking Orders Through Its Cache
 Alternative 1: My agent answered in 7 ms. Neither order belonged to the customer.
 Alternative 2: My cache hit 63.2% of the time. Sentry helped me find 5 leaks in 20 replies.
 DEV author: c0demafia

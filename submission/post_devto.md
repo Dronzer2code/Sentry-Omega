@@ -1,5 +1,5 @@
 ---
-title: "7 ms, 0 tokens. Sentry showed me I’d sent the right orders to the wrong customer."
+title: "7 ms, 0 Tokens, Wrong Customer: How Sentry Caught My AI Agent Leaking Orders Through Its Cache"
 published: true
 description: "A semantic cache made my support agent 46% cheaper, and it leaked one customer's orders to another on 15% of turns. Here's how Sentry Agent Tracing found it."
 cover_image: https://raw.githubusercontent.com/Dronzer2code/Sentry-Omega/main/submission/media/cover-v3.gif

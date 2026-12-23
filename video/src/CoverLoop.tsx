@@ -3,13 +3,20 @@
 import React from "react";
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { theme } from "./theme";
+import { loadFont as loadGeist } from "@remotion/google-fonts/Geist";
+import { loadFont as loadGeistMono } from "@remotion/google-fonts/GeistMono";
+import { loadFont as loadSerif } from "@remotion/google-fonts/InstrumentSerif";
+
+const GEIST = loadGeist("normal", { weights: ["400", "500", "600", "700"], subsets: ["latin"] }).fontFamily;
+const GMONO = loadGeistMono("normal", { weights: ["400", "500", "600"], subsets: ["latin"] }).fontFamily;
+const SERIF = loadSerif("italic", { weights: ["400"], subsets: ["latin"] }).fontFamily;
 
 export const COVER_FRAMES = 300;
 const ACC = "#D4FF3A", INK = "#F4F4F5", DIM = "rgba(244,244,245,0.45)";
 const W = 1920, H = 808;
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const E = theme.ease;
-const mono = theme.fonts.mono, sans = theme.fonts.body;
+const mono = GMONO, sans = GEIST;
 
 const ADA = { x: 440, y: 330 }, CORE = { x: 960, y: 330 }, BEN = { x: 1480, y: 330 };
 const CARD_W = 430, CARD_H = 300;
@@ -90,7 +97,7 @@ const Card: React.FC<{ x: number; y: number; ry: number; who: string; id: string
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
           <div style={{ width: 38, height: 38, borderRadius: 19, background: "linear-gradient(140deg,#3a3d45,#1c1e23)", border: "1px solid rgba(255,255,255,0.2)",
             display: "flex", alignItems: "center", justifyContent: "center", font: `700 18px ${sans}`, color: INK }}>{who[0]}</div>
-          <span style={{ font: `650 22px ${sans}`, color: INK }}>{who}</span>
+          <span style={{ font: `600 22px ${sans}`, color: INK }}>{who}</span>
           <span style={{ font: `500 16px ${mono}`, color: DIM }}>{id}</span>
           <span style={{ marginLeft: "auto", width: 8, height: 8, borderRadius: 4, background: glow > 0 ? ACC : "#5f6", boxShadow: `0 0 10px ${glow > 0 ? ACC : "#5f6"}` }} />
         </div>
@@ -128,7 +135,7 @@ const Core: React.FC<{ pulse: number; hit: number }> = ({ pulse, hit }) => {
         display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 7, transform: `rotate(${Math.sin(f / 30) * 4}deg)` }}>
         {[46, 58, 36].map((w, i) => <div key={i} style={{ width: w, height: 4, borderRadius: 2, background: i === 1 && pulse > 0.1 ? ACC : "rgba(255,255,255,0.4)" }} />)}
       </div>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 262, textAlign: "center", font: `500 16px ${mono}`, letterSpacing: 4, color: DIM }}>SEMANTIC CACHE</div>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 262, textAlign: "center", font: `500 15px ${mono}`, letterSpacing: 5, color: DIM }}>SEMANTIC CACHE</div>
       <div style={{ position: "absolute", left: 0, right: 0, top: 22, textAlign: "center", font: `700 18px ${mono}`, letterSpacing: 3, color: ACC,
         opacity: hit, transform: `translateY(${(1 - hit) * 10}px)` }}>HIT</div>
     </div>
@@ -209,7 +216,7 @@ const Trace: React.FC<{ at: number }> = ({ at }) => {
 
 /* ---------- headline ---------- */
 const MaskLine: React.FC<{ text: React.ReactNode; at: number; out: number; size: number; color?: string; weight?: number; font?: string; tracking?: string }> =
-({ text, at, out, size, color = INK, weight = 700, font = theme.fonts.display, tracking = "-0.035em" }) => {
+({ text, at, out, size, color = INK, weight = 700, font = GEIST, tracking = "-0.045em" }) => {
   const f = useCurrentFrame();
   const i = lerp(f, at, at + 16, 0, 1, E.out), o = lerp(f, out, out + 10, 0, 1, E.in);
   return (
@@ -271,8 +278,8 @@ export const CoverLoop: React.FC = () => {
       {impact > 0 && impact < 1 && <div style={{ position: "absolute", left: 0, right: 0, top: 356, height: 4, opacity: (1 - impact) * 0.9,
         background: `linear-gradient(90deg, transparent, ${ACC}55 40%, #fff 72%, ${ACC}55 85%, transparent)`, filter: "blur(2px)" }} />}
       <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", opacity: fade, textAlign: "center" }}>
-        <MaskLine text="Right order." at={204} out={262} size={118} />
-        <MaskLine text={<Shine at={222}>Wrong customer.</Shine>} at={212} out={266} size={118} />
+        <MaskLine text="Right order." at={204} out={262} size={112} weight={600} />
+        <MaskLine text={<Shine at={222}>Wrong customer.</Shine>} at={212} out={266} size={140} weight={400} font={SERIF} tracking="-0.01em" />
         <div style={{ height: 18 }} />
         <MaskLine text="tenant.crossed = true  ·  caught by Sentry Agent Tracing" at={226} out={268} size={26} color={DIM} weight={500} font={mono} tracking="0.02em" />
       </AbsoluteFill>

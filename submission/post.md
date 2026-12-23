@@ -1,5 +1,7 @@
 *This is a submission for the [Sentry Agent Tracing Challenge](https://dev.to/challenges/sentry-2026-12-02)*
 
+{% youtube tIh0o3zhBT4 %}
+
 <!--
 Suggested title: 7 ms, 0 tokens. Sentry showed me I’d sent the right orders to the wrong customer.
 Alternative 1: My agent answered in 7 ms. Neither order belonged to the customer.

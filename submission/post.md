@@ -1,7 +1,5 @@
 *This is a submission for the [Sentry Agent Tracing Challenge](https://dev.to/challenges/sentry-2026-12-02)*
 
-{% embed https://www.youtube.com/watch?v=wKC6A65ILXU %}
-
 <!--
 Suggested title: 7 ms, 0 Tokens, Wrong Customer: How Sentry Caught My AI Agent Leaking Orders Through Its Cache
 Alternative 1: My agent answered in 7 ms. Neither order belonged to the customer.

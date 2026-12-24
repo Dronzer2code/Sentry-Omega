@@ -8,7 +8,9 @@ tags: sentrychallenge, devchallenge, ai, python
 
 *This is a submission for the [Sentry Agent Tracing Challenge](https://dev.to/challenges/sentry-2026-12-02)*
 
-{% embed https://www.youtube.com/watch?v=tIh0o3zhBT4 %}
+**▶ Watch: [7 ms, 0 Tokens, Wrong Customer: How Sentry Caught My AI Agent Leaking Orders Through Its Cache](https://youtu.be/wKC6A65ILXU)**
+
+{% embed https://www.youtube.com/watch?v=wKC6A65ILXU %}
 
 
 ## What I Built
@@ -27,7 +29,7 @@ So I built `omega-desk@v2-cache` with a deliberately shared pool of answers. A l
 
 ## Demo
 
-{% embed https://www.youtube.com/watch?v=tIh0o3zhBT4 %}
+{% embed https://www.youtube.com/watch?v=wKC6A65ILXU %}
 
 ![Two local chats showing the order mix-up and the scoped rerun](https://raw.githubusercontent.com/Dronzer2code/Sentry-Omega/main/submission/media/demo-chats.png)
 

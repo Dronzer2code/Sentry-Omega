@@ -1,7 +1,5 @@
 *This is a submission for the [Sentry Agent Tracing Challenge](https://dev.to/challenges/sentry-2026-12-02)*
 
-**▶ Watch: [7 ms, 0 Tokens, Wrong Customer: How Sentry Caught My AI Agent Leaking Orders Through Its Cache](https://youtu.be/wKC6A65ILXU)**
-
 {% embed https://www.youtube.com/watch?v=wKC6A65ILXU %}
 
 <!--

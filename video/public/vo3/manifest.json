@@ -1,0 +1,110 @@
+[
+  {
+    "id": "a01",
+    "text": "My support agent answered in seven milliseconds.",
+    "file": "vo3/a01.mp3",
+    "seconds": 2.69
+  },
+  {
+    "id": "a02",
+    "text": "It used zero tokens.",
+    "file": "vo3/a02.mp3",
+    "seconds": 1.36
+  },
+  {
+    "id": "a03",
+    "text": "And it sent one customer, another customer's orders.",
+    "file": "vo3/a03.mp3",
+    "seconds": 2.96
+  },
+  {
+    "id": "a04",
+    "text": "This isn't hypothetical.",
+    "file": "vo3/a04.mp3",
+    "seconds": 1.24
+  },
+  {
+    "id": "a05",
+    "text": "Cache isolation bugs have hit OpenAI, LiteLLM, and Spring AI.",
+    "file": "vo3/a05.mp3",
+    "seconds": 4.61
+  },
+  {
+    "id": "a06",
+    "text": "Omega Desk answers order questions. Every private tool checks who is asking.",
+    "file": "vo3/a06.mp3",
+    "seconds": 4.62
+  },
+  {
+    "id": "a07",
+    "text": "Then I added a semantic cache. Similar questions, one stored answer.",
+    "file": "vo3/a07.mp3",
+    "seconds": 4.4
+  },
+  {
+    "id": "a08",
+    "text": "Sixty-three percent of answers came from cache. Cost fell by almost half.",
+    "file": "vo3/a08.mp3",
+    "seconds": 4.42
+  },
+  {
+    "id": "a09",
+    "text": "Ada asked where her order was.",
+    "file": "vo3/a09.mp3",
+    "seconds": 1.61
+  },
+  {
+    "id": "a10",
+    "text": "Ben asked almost the same thing.",
+    "file": "vo3/a10.mp3",
+    "seconds": 1.57
+  },
+  {
+    "id": "a11",
+    "text": "Ben got Ada's orders.",
+    "file": "vo3/a11.mp3",
+    "seconds": 1.29
+  },
+  {
+    "id": "a12",
+    "text": "No model call. No tool call. No error. Every dashboard said healthy.",
+    "file": "vo3/a12.mp3",
+    "seconds": 5.24
+  },
+  {
+    "id": "a13",
+    "text": "Sentry Agent Tracing showed the whole turn.",
+    "file": "vo3/a13.mp3",
+    "seconds": 2.4
+  },
+  {
+    "id": "a14",
+    "text": "The answer came from customer C-001. The guard flagged the crossing. A monitor fired.",
+    "file": "vo3/a14.mp3",
+    "seconds": 6.4
+  },
+  {
+    "id": "a15",
+    "text": "The fix: one cache per customer, public answers only, and every order checked against the caller's own tools.",
+    "file": "vo3/a15.mp3",
+    "seconds": 6.62
+  },
+  {
+    "id": "a16",
+    "text": "Zero leaks on customers it had never seen.",
+    "file": "vo3/a16.mp3",
+    "seconds": 2.44
+  },
+  {
+    "id": "a17",
+    "text": "The honest price: I kept a fifth of the savings.",
+    "file": "vo3/a17.mp3",
+    "seconds": 2.91
+  },
+  {
+    "id": "a18",
+    "text": "Cache the answer. Not the customer.",
+    "file": "vo3/a18.mp3",
+    "seconds": 2.21
+  }
+]

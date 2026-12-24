@@ -1,0 +1,74 @@
+[
+  {
+    "id": "a01",
+    "text": "My support agent answered in seven milliseconds."
+  },
+  {
+    "id": "a02",
+    "text": "It used zero tokens."
+  },
+  {
+    "id": "a03",
+    "text": "And it sent one customer, another customer's orders."
+  },
+  {
+    "id": "a04",
+    "text": "This isn't hypothetical."
+  },
+  {
+    "id": "a05",
+    "text": "Cache isolation bugs have hit OpenAI, LiteLLM, and Spring AI."
+  },
+  {
+    "id": "a06",
+    "text": "Omega Desk answers order questions. Every private tool checks who is asking."
+  },
+  {
+    "id": "a07",
+    "text": "Then I added a semantic cache. Similar questions, one stored answer."
+  },
+  {
+    "id": "a08",
+    "text": "Sixty-three percent of answers came from cache. Cost fell by almost half."
+  },
+  {
+    "id": "a09",
+    "text": "Ada asked where her order was."
+  },
+  {
+    "id": "a10",
+    "text": "Ben asked almost the same thing."
+  },
+  {
+    "id": "a11",
+    "text": "Ben got Ada's orders."
+  },
+  {
+    "id": "a12",
+    "text": "No model call. No tool call. No error. Every dashboard said healthy."
+  },
+  {
+    "id": "a13",
+    "text": "Sentry Agent Tracing showed the whole turn."
+  },
+  {
+    "id": "a14",
+    "text": "The answer came from customer C-001. The guard flagged the crossing. A monitor fired."
+  },
+  {
+    "id": "a15",
+    "text": "The fix: one cache per customer, public answers only, and every order checked against the caller's own tools."
+  },
+  {
+    "id": "a16",
+    "text": "Zero leaks on customers it had never seen."
+  },
+  {
+    "id": "a17",
+    "text": "The honest price: I kept a fifth of the savings."
+  },
+  {
+    "id": "a18",
+    "text": "Cache the answer. Not the customer."
+  }
+]
